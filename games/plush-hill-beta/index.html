@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><script src="../shared/pop.js" data-pop='{"back":0.08,"calm":0.08,"lift":0.22,"sat":0.12}'></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
-<title>Green Hill</title>
-<meta name="claude:search" content="Green Hill is a first-person wilderness survival game in realistic 3D. You live in a ten-by-ten log cabin in the mountains with a dog named Tick, through spring, summer, autumn and winter. You chop wood, hunt, fish, cook, craft, keep warm and keep your spirits up. Similar to Green Hell and The Long Dark, with 4K output, day and night, weather and a free roam mode.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plush Hill Beta</title>
+<meta name="claude:search" content="Plush Hill Beta is Green Hill sewn again from cloth: a frightening first-person survival game in 3D where everyone is a stuffed animal. You are a bear in a ten-by-ten corduroy cabin with a dog named Tick. Hunt, fish, craft, build and explore two huge quilted valleys through four seasons, and mind the hill people.">
+<link rel="icon" href="art/icon.png"><link rel="apple-touch-icon" href="art/icon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="author" content="Produced by Jack Orville Rose Jr">
 <style>
 @font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(fonts/barlow-condensed-latin-500-normal.woff2) format("woff2")}@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}@font-face{font-family:"Kalam";font-weight:400;font-display:swap;src:url(fonts/kalam-latin-400-normal.woff2) format("woff2")}
@@ -14,14 +14,16 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .sheets{position:absolute;z-index:3;left:18px;top:14px;display:flex;flex-direction:column;gap:6px}.sheets button{background:#e6dcc0;color:#2b2016;border:1px solid rgba(43,32,22,.45);border-radius:3px;padding:8px 14px;font:inherit;cursor:pointer;text-align:left}.sheets button.on{background:#2b2016;color:#efe6cc}@media(max-width:820px){.sheets{position:static;flex-direction:row;justify-content:center;padding:6px 0}}
 #memo{position:fixed;left:0;right:0;bottom:11vh;z-index:4;display:grid;justify-items:center;gap:10px;padding:0 24px;text-align:center;pointer-events:none}#memo[hidden]{display:none}.tape #memo::before{content:attr(data-w);position:fixed;left:5vw;top:5vh;font:600 clamp(18px,2.4vw,34px)/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;color:#fff;white-space:pre;text-shadow:0 0 6px #fff8}.tape #memo::after{content:"";position:fixed;inset:0;z-index:-1;background:repeating-linear-gradient(#0000 0 2px,#00000038 2px 4px),radial-gradient(#0000 55%,#000a);mix-blend-mode:multiply}.tape canvas#c{filter:saturate(.55) contrast(1.18) brightness(1.05) blur(.6px)!important}#memo p{margin:0;max-width:40em;font:400 clamp(17px,1.6vw,23px)/1.5 Kalam,cursive;color:#f4eedd;text-shadow:0 1px 3px #000,0 0 16px #000b}#memo p.go{animation:mm .9s}@keyframes mm{from{opacity:0}}#memo b{font:600 17px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.02em;color:#ffffffb0;text-shadow:0 1px 3px #000}.memory #stats,.memory #when,.memory #compass,.memory #tool,.memory #tick,.memory #touch #bP,.memory #touch #bL,.memory #touch #bQ,.memory #touch #bT,.memory #touch #bR{display:none!important}#scope{position:fixed;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 46vmin,#000 47vmin)}#scope[hidden]{display:none}#scope canvas{width:98vmin;height:98vmin}#scope p{position:absolute;bottom:3vh;left:0;right:0;margin:0 auto;max-width:34em;text-align:center;color:#e9e2cc;text-shadow:0 1px 3px #000;font-size:18px;padding:0 16px}
-</style></head><body>
+</style>
+</head><body>
 <canvas id="c" aria-label="Game view"></canvas>
 <style>
 #load{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:clamp(24px,7vw,96px);background:linear-gradient(#16211a,#0a0f0a 70%);transition:opacity 1.2s}
 #load h1{font-size:clamp(56px,11vw,132px);font-weight:700}#load p{max-width:46ch;color:var(--dim)}#load i{display:block;height:4px;background:#ffffff22;max-width:520px}#load b{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:0 0;transition:transform .2s}#load small{font-size:14px;color:var(--dim)}
 .ready #load{opacity:0;pointer-events:none}
 </style>
-<div id="load"><h1>Green Hill</h1><p>One winter, one dog, ten feet by ten.</p><i><b></b></i><small>Packing in</small></div>
+<div id="load"><h1>Plush Hill</h1><p>One winter, one dog, ten feet by ten.</p><i><b></b></i><small>Threading the needle</small></div>
+<div id="ask" hidden><h1>How should it look?</h1><p>Pick a level and the game starts loading. You can change it later in Settings.</p><div class="q5"></div><label><input type="checkbox" id="askno"> Do not ask again</label></div>
 <style>
 #hud{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .35s;text-shadow:0 1px 3px #000a}.playing #hud{opacity:1}
 #dot{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fffb;box-shadow:0 0 2px #000a;transition:transform .15s}#dot.hot{transform:scale(1.9)}#dot.off{opacity:0}
@@ -73,118 +75,52 @@ kbd{font:600 14px/24px "Barlow Condensed",sans-serif;min-width:25px;text-align:c
 </style>
 <div id="panel"></div>
 <div id="touch"><div id="stick"><i></i></div><button id="bU">Use</button><button id="bE">E</button><button id="bR">R</button><button id="bT">Tool</button><button id="bP">Pack</button><button id="bL">Lamp</button><button id="bQ">Tick</button><button id="bM">Menu</button></div>
+<style>
+@font-face{font-family:"Bagel";font-display:swap;src:url(fonts/bagel-fat-one.woff2) format("woff2")}
+:root{--ink:#f8ecd4;--dim:#cdb9c9;--pine:#2c1d38;--pine2:#3d2a4c;--line:#f8ecd433;--red:#c8323c;--page:#efe2c4;--pageink:#38243c;--must:#e0ac38;--felt:repeating-linear-gradient(45deg,#ffffff07 0 2px,#0000 2px 4px),repeating-linear-gradient(-45deg,#00000012 0 2px,#0000 2px 4px)}
+.bigtext{font-size:19px}.bigtext .body,.bigtext #prompt,.bigtext #notes{font-size:20px}
+.menu h1,.card h2,#load h1,#chapter h2,.end h2,#ask h1{font-family:Bagel,"Barlow Condensed",sans-serif!important;font-weight:400!important}
+.menu.title h1{font-size:clamp(64px,12vw,168px);line-height:.80;color:#f8ecd4;-webkit-text-stroke:.022em #7c2230;paint-order:stroke fill;text-shadow:0 .035em 0 #7c2230,0 .07em .12em #000a;transform:rotate(-3deg);transform-origin:0 50%;margin-bottom:.16em!important}
+.menu.title h1 sup{font:600 .17em/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;vertical-align:1.9em;margin-left:.5em;background:var(--must);color:#38243c;-webkit-text-stroke:0;text-shadow:none;padding:.28em .55em;border-radius:.2em;outline:2px dashed #38243c88;outline-offset:-5px;display:inline-block;transform:rotate(6deg)}
+.menu.title>p{font:400 21px/1.3 Kalam,cursive;color:#f8ecd4}
+/* menu entries are cloth labels, sewn on at one end */
+.menu button{background:var(--felt),#5b3a63!important;color:#f8ecd4!important;padding:0 30px 0 38px!important;margin:3px 0;min-height:48px;border-radius:3px 12px 10px 4px!important;outline:2px dashed #f8ecd455;outline-offset:-6px;box-shadow:0 4px 0 #0005;font-size:24px!important}.menu button:nth-of-type(3n+2){background:var(--felt),#7c2f3c!important}.menu button:nth-of-type(3n){background:var(--felt),#2f5f66!important}.menu button::after{content:"";position:absolute;left:13px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:radial-gradient(circle at 35% 38%,#2a1a16 0 1.4px,#0000 2px),radial-gradient(circle at 65% 38%,#2a1a16 0 1.4px,#0000 2px),radial-gradient(circle at 35% 66%,#2a1a16 0 1.4px,#0000 2px),radial-gradient(circle at 65% 66%,#2a1a16 0 1.4px,#0000 2px),#e6d6ac;box-shadow:inset 0 0 0 2px #c9b27c,0 1px 2px #0008}
+.menu button:hover,.menu button:focus-visible,.pad .menu button:focus{transform:translateX(14px) rotate(-.6deg)!important;filter:brightness(1.28);outline:3px dashed #f8ecd4!important}.menu button small{color:#f8ecd4cc!important}
+.card{background:var(--felt),var(--pine);border-radius:14px 18px 12px 20px;outline:2px dashed #f8ecd466;outline-offset:-9px;box-shadow:0 10px 0 #0004,0 26px 60px #000a}.card header{background:var(--felt),var(--pine2);padding-top:14px}.card h2{font-size:30px}.journal.card,.journal .body,#panel.cal .body{background:var(--page)}
+.big,.rows button,.rec button{background:var(--felt),#c8323c;color:#fff6e4;border-radius:5px 10px 6px 11px;outline:2px dashed #fff6e477;outline-offset:-5px;box-shadow:0 3px 0 #0005}.big:hover,.rows button:hover,.rec button:hover,.pad .big:focus,.pad .rows button:focus{background:var(--felt),#e0525a}.big.q,.rows .q{background:var(--felt),#5b3a63;color:#f8ecd4}.big.q:hover,.rows .q:hover{background:var(--felt),#76507f}
+.seg .on{background:var(--must);color:#38243c}.card nav .on{box-shadow:inset 0 -4px var(--must)}#prompt p,#notes p{background:var(--felt),#2c1d38e6;outline:1.5px dashed #f8ecd455;outline-offset:-4px;border-radius:8px 10px 7px 11px;padding-block:7px}#notes .bad{background:var(--felt),#7c2230f0}#notes .good{background:var(--felt),#2f5f4ef0}
+.form label small{display:block;color:var(--dim);font-size:14px;line-height:1.35}.form input[type=range]{-webkit-appearance:none;appearance:none;background:repeating-linear-gradient(90deg,#f8ecd4aa 0 9px,#0000 9px 15px) center/100% 3px no-repeat;height:34px}.form input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 36% 38%,#2a1a16 0 2px,#0000 2.8px),radial-gradient(circle at 64% 38%,#2a1a16 0 2px,#0000 2.8px),radial-gradient(circle at 36% 64%,#2a1a16 0 2px,#0000 2.8px),radial-gradient(circle at 64% 64%,#2a1a16 0 2px,#0000 2.8px),#e0ac38;box-shadow:inset 0 0 0 3px #b9852a,0 2px 3px #0008}.form input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#e0ac38;border:3px solid #b9852a}
+.form input[type=checkbox]{-webkit-appearance:none;appearance:none;width:34px;height:34px;border:2px dashed #f8ecd488;border-radius:7px;background:#0003;display:grid;place-items:center;margin:0}.form input[type=checkbox]:checked::before{content:"";width:22px;height:22px;background:linear-gradient(45deg,#0000 43%,#ff8a8a 43% 57%,#0000 57%),linear-gradient(-45deg,#0000 43%,#ff8a8a 43% 57%,#0000 57%)}
+#load{background:var(--felt),linear-gradient(#3a2549,#140c1c 75%)}#load i{height:10px;border-radius:5px;background:#0006;outline:2px dashed #f8ecd444;outline-offset:3px}#load b{background:repeating-linear-gradient(110deg,#c8323c 0 7px,#a82832 7px 11px);border-radius:5px}#panel.title,#panel.pause{background:linear-gradient(90deg,#1a0f24d8,#1a0f2466 36%,#1a0f2400 62%)}
+#touch button{background:var(--felt),#5b3a63d0;outline:2px dashed #f8ecd466;outline-offset:-6px}
+@media (max-height:620px){.menu.title h1{font-size:clamp(48px,17vh,96px)}.menu button{min-height:44px;font-size:20px!important;margin:1px 0}}
+#ask{position:fixed;inset:0;z-index:60;overflow:auto;display:grid;align-content:safe center;justify-items:start;gap:12px;padding:clamp(18px,5vw,72px);background:var(--felt),linear-gradient(115deg,#4a2f5a,#1b1026 70%)}#ask[hidden]{display:none}#ask h1{font-size:clamp(40px,7vw,84px);line-height:.9;transform:rotate(-2deg);text-shadow:0 .05em 0 #7c2230}#ask>p{color:var(--dim);font-size:18px}#ask .q5{display:grid;gap:9px;width:min(760px,100%)}
+#ask .q5 button{position:relative;display:grid;grid-template-columns:minmax(108px,150px) 1fr;gap:4px 18px;align-items:center;text-align:left;background:var(--felt),#5b3a63;border:0;border-radius:5px 14px 9px 12px;padding:13px 20px;outline:2px dashed #f8ecd455;outline-offset:-6px;box-shadow:0 4px 0 #0005;transition:transform .12s}#ask .q5 button:nth-child(2){background:var(--felt),#2f5f66}#ask .q5 button:nth-child(3){background:var(--felt),#46603c}#ask .q5 button:nth-child(4){background:var(--felt),#7c2f3c}#ask .q5 button:nth-child(5){background:var(--felt),#8a6424}#ask .q5 b{font:400 25px/1 Bagel,sans-serif}#ask .q5 span{font-size:16px;line-height:1.35}#ask .q5 em{position:absolute;right:10px;top:-9px;font:600 14px/1 "Barlow Condensed",sans-serif;background:var(--must);color:#38243c;padding:5px 9px;border-radius:4px;transform:rotate(3deg)}#ask .q5 button:focus,#ask .q5 button:hover{transform:translateX(12px);outline:3px dashed #fff}#ask .q5 button:disabled{opacity:.45}#ask label{display:flex;gap:12px;align-items:center;min-height:44px}#ask label input{width:26px;height:26px;accent-color:#e0ac38}
+@media (max-width:560px){#ask .q5 button{grid-template-columns:1fr;padding:11px 18px}#ask .q5 span{font-size:15px}}
+</style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
-<link rel="modulepreload" href="./vendor/three.module.min.js">
-<link rel="modulepreload" href="./js/engine.js">
-<link rel="modulepreload" href="./js/audio.js">
-<link rel="modulepreload" href="./js/game.js">
-<link rel="modulepreload" href="./js/ui.js">
-<link rel="modulepreload" href="./js/story.js">
-<link rel="modulepreload" href="./js/world.js">
-<link rel="modulepreload" href="./js/util.js">
-<link rel="modulepreload" href="./js/pad.js">
-<link rel="modulepreload" href="./js/gfx.js">
-<link rel="modulepreload" href="./js/load.js">
-<link rel="modulepreload" href="./js/flora.js">
-<link rel="modulepreload" href="./js/climate.js">
-<link rel="modulepreload" href="./js/light.js">
-<link rel="modulepreload" href="./js/taa.js">
-<link rel="modulepreload" href="./js/fish.js">
-<link rel="modulepreload" href="./js/sites.js">
-<link rel="modulepreload" href="./js/body.js">
-<link rel="modulepreload" href="./js/plants.js">
-<link rel="modulepreload" href="./js/saga.js">
-<link rel="modulepreload" href="./js/finds.js">
-<link rel="modulepreload" href="./js/wild.js">
-<link rel="modulepreload" href="./js/works.js">
-<link rel="modulepreload" href="./js/trade.js">
-<link rel="modulepreload" href="./js/cabin.js">
-<link rel="modulepreload" href="./js/fx.js">
-<link rel="modulepreload" href="./js/player.js">
-<link rel="modulepreload" href="./js/fauna.js">
-<link rel="modulepreload" href="./js/life.js">
-<link rel="modulepreload" href="./js/yard.js">
-<link rel="modulepreload" href="./js/props.js">
-<link rel="modulepreload" href="./js/crafts.js">
-<link rel="modulepreload" href="./js/places.js">
-<link rel="modulepreload" href="./js/crawl.js">
-<link rel="modulepreload" href="./js/folk.js">
-<link rel="modulepreload" href="./js/cave.js">
-<link rel="modulepreload" href="./js/skin.js">
-<link rel="modulepreload" href="./js/animals.js">
-<link rel="modulepreload" href="./js/areas.js">
-<link rel="modulepreload" href="./js/mare.js">
-<link rel="modulepreload" href="./js/tale.js">
-<link rel="modulepreload" href="./js/flash.js"><link rel="modulepreload" href="./js/runoff.js">
-<link rel="modulepreload" href="./js/ambience.js">
-<link rel="modulepreload" href="./js/east.js">
-<link rel="modulepreload" href="./js/garden.js">
-<link rel="modulepreload" href="./js/more.js">
-<link rel="modulepreload" href="./js/rides.js">
 <link rel="preload" as="font" type="font/woff2" href="./fonts/barlow-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./fonts/barlow-condensed-latin-700-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./fonts/barlow-condensed-latin-500-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./fonts/kalam-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./fonts/barlow-condensed-latin-600-normal.woff2" crossorigin>
-<link rel="prefetch" href="./tex/bark_pine_c.webp">
-<link rel="prefetch" href="./tex/bark_pine_n.jpg">
-<link rel="prefetch" href="./tex/bark_spruce_c.webp">
-<link rel="prefetch" href="./tex/bark_spruce_n.jpg">
-<link rel="prefetch" href="./tex/bark_aspen_c.webp">
-<link rel="prefetch" href="./tex/bark_aspen_n.jpg">
-<link rel="prefetch" href="./tex/log_c.webp">
-<link rel="prefetch" href="./tex/log_n.jpg">
-<link rel="prefetch" href="./tex/floor_c.webp">
-<link rel="prefetch" href="./tex/floor_n.jpg">
-<link rel="prefetch" href="./tex/wool_c.webp">
-<link rel="prefetch" href="./tex/wool_n.jpg">
-<link rel="prefetch" href="./tex/logend_c.webp">
-<link rel="prefetch" href="./tex/bough.webp">
-<link rel="prefetch" href="./tex/pine.webp">
-<link rel="prefetch" href="./tex/aspen.webp">
-<link rel="prefetch" href="./tex/shrub.webp">
-<link rel="prefetch" href="./tex/fern.webp">
-<link rel="prefetch" href="./tex/flowers.webp">
-<link rel="prefetch" href="./tex/water_n.jpg">
-<link rel="prefetch" href="./tex/mtn_n.webp">
-<link rel="prefetch" href="./tex/mtn_h.png">
-<link rel="prefetch" href="./tex/noise.png">
-<link rel="prefetch" href="./tex/g0_c.webp">
-<link rel="prefetch" href="./tex/g1_c.webp">
-<link rel="prefetch" href="./tex/g2_c.webp">
-<link rel="prefetch" href="./tex/g3_c.webp">
-<link rel="prefetch" href="./tex/g4_c.webp">
-<link rel="prefetch" href="./tex/g5_c.webp">
-<link rel="prefetch" href="./tex/g6_c.webp">
-<link rel="prefetch" href="./tex/g0_n.jpg">
-<link rel="prefetch" href="./tex/g1_n.jpg">
-<link rel="prefetch" href="./tex/g2_n.jpg">
-<link rel="prefetch" href="./tex/g3_n.jpg">
-<link rel="prefetch" href="./tex/g4_n.jpg">
-<link rel="prefetch" href="./tex/g5_n.jpg">
-<link rel="prefetch" href="./tex/g6_n.jpg">
-<link rel="prefetch" href="./mdl/cave.json">
-<link rel="prefetch" href="./mdl/models.json">
-<link rel="prefetch" href="./mdl/dog.json">
-<link rel="prefetch" href="./mdl/wolf.json">
-<link rel="prefetch" href="./mdl/deer.json">
-<link rel="prefetch" href="./mdl/bear.json">
-<link rel="prefetch" href="./mdl/hare.json">
-<link rel="prefetch" href="./mdl/horse.json">
-<link rel="prefetch" href="./mdl/fist.json">
-<link rel="prefetch" href="./mdl/open.json">
-<link rel="prefetch" href="./mdl/rocks.json">
-<link rel="prefetch" href="./mdl/arm.json">
-<link rel="prefetch" href="./mdl/leg.json">
-<link rel="prefetch" href="./mdl/lance.json">
-<link rel="prefetch" href="./mdl/h_long.json">
-<link rel="prefetch" href="./mdl/h_big.json">
-<link rel="prefetch" href="./mdl/h_little.json">
-<link rel="prefetch" href="./mdl/h_mother.json">
-<link rel="prefetch" href="./mdl/clouds.json">
 <style>#load{transition-duration:.15s!important;transition-delay:0s!important}</style>
 <script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
 <!-- /speed -->
-<script type="module" src="./js/main.js"></script>
+<script type="module">
+// Ask for the graphics level first. Nothing big is downloaded until there is an answer.
+const PRE = ["vendor/three.module.min.js", "js/engine.js", "js/audio.js", "js/game.js", "js/ui.js", "js/story.js", "js/world.js", "js/util.js", "js/pad.js", "js/gfx.js", "js/load.js", "js/flora.js", "js/climate.js", "js/light.js", "js/taa.js", "js/fish.js", "js/sites.js", "js/body.js", "js/plants.js", "js/saga.js", "js/finds.js", "js/wild.js", "js/works.js", "js/trade.js", "js/cabin.js", "js/fx.js", "js/player.js", "js/fauna.js", "js/life.js", "js/yard.js", "js/props.js", "js/crafts.js", "js/places.js", "js/crawl.js", "js/folk.js", "js/cave.js", "js/skin.js", "js/animals.js", "js/areas.js", "js/mare.js", "js/tale.js", "js/flash.js", "js/runoff.js", "js/ambience.js", "js/east.js", "js/garden.js", "js/more.js", "js/rides.js", "tex/bark_pine_c.webp", "tex/bark_pine_n.jpg", "tex/bark_spruce_c.webp", "tex/bark_spruce_n.jpg", "tex/bark_aspen_c.webp", "tex/bark_aspen_n.jpg", "tex/log_c.webp", "tex/log_n.jpg", "tex/floor_c.webp", "tex/floor_n.jpg", "tex/wool_c.webp", "tex/wool_n.jpg", "tex/logend_c.webp", "tex/bough.webp", "tex/pine.webp", "tex/aspen.webp", "tex/shrub.webp", "tex/fern.webp", "tex/flowers.webp", "tex/water_n.jpg", "tex/mtn_n.webp", "tex/mtn_h.png", "tex/noise.png", "tex/g0_c.webp", "tex/g1_c.webp", "tex/g2_c.webp", "tex/g3_c.webp", "tex/g4_c.webp", "tex/g5_c.webp", "tex/g6_c.webp", "tex/g0_n.jpg", "tex/g1_n.jpg", "tex/g2_n.jpg", "tex/g3_n.jpg", "tex/g4_n.jpg", "tex/g5_n.jpg", "tex/g6_n.jpg", "mdl/cave.json", "mdl/models.json", "mdl/dog.json", "mdl/wolf.json", "mdl/deer.json", "mdl/bear.json", "mdl/hare.json", "mdl/horse.json", "mdl/fist.json", "mdl/open.json", "mdl/rocks.json", "mdl/arm.json", "mdl/leg.json", "mdl/lance.json", "mdl/h_long.json", "mdl/h_big.json", "mdl/h_little.json", "mdl/h_mother.json", "mdl/clouds.json"], KEY = 'plushhill-beta.set', $ = q => document.querySelector(q);
+let set = {}; try { set = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { }
+const go = () => { $('#ask').hidden = true; for (const h of PRE) { const l = document.createElement('link'); l.rel = /\.js$/.test(h) ? 'modulepreload' : 'prefetch'; l.href = './' + h; document.head.append(l); } import('./js/main.js'); };
+const gl = document.createElement('canvas').getContext('webgl2'), L = [['low', '1080', 'Quick', 'Short fur, simple light. For phones and older laptops.'], ['medium', '1080', 'Medium', 'Thicker fur, softer light. For most laptops.'], ['high', '1440', 'High', 'Deep fur, full grass and sunbeams. For a computer with its own graphics card.'], ['ultra', '4k', '4K Ultra', 'Everything, drawn at up to 3840 x 2160. For a strong graphics card.'], ['auto', '4k', 'Auto', 'Starts high and steps down if your computer struggles.']];
+let crash = false; try { crash = localStorage.getItem('plushhill-beta.start') === '1'; } catch (e) { }
+if (!gl || set.ask === false && !crash) go(); else {
+  const info = gl.getExtension('WEBGL_debug_renderer_info'), name = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : '', big = gl.getParameter(gl.MAX_TEXTURE_SIZE), phone = matchMedia('(pointer:coarse)').matches;
+  const rec = crash || phone || /swiftshader|llvmpipe|software/i.test(name) ? 'low' : /intel|mali|adreno/i.test(name) ? 'medium' : /nvidia|geforce|rtx|radeon rx|apple m/i.test(name) ? 'high' : 'auto'; const box = $('#ask .q5'); $('#ask').hidden = false; if (crash) $('#ask>p').textContent = 'The last start did not finish, so Quick is picked out for you. Any level will still work if your computer can run it.';
+  for (const [t, res, n, d] of L) { const b = document.createElement('button'), no = t === 'ultra' && big < 8192; b.innerHTML = `<b>${n}</b><span>${no ? 'This device cannot draw pictures that large.' : d}</span>${t === rec ? '<em>Suggested</em>' : ''}`; b.disabled = no; b.onclick = () => { set = { ...set, tier: t, res, dyn: t !== 'ultra', ask: !$('#askno').checked }; try { localStorage.setItem(KEY, JSON.stringify(set)); } catch (e) { window.PHSET = set; } removeEventListener('keydown', key); stop = true; go(); }; box.append(b); if (t === (crash ? 'low' : set.tier || rec)) setTimeout(() => b.focus(), 30); }
+  const all = () => [...box.querySelectorAll('button:not(:disabled)')], move = d => { const a = all(), i = a.indexOf(document.activeElement); a[(i + d + a.length) % a.length].focus(); }, key = e => { if (e.code === 'ArrowDown') { move(1); e.preventDefault(); } if (e.code === 'ArrowUp') { move(-1); e.preventDefault(); } }; addEventListener('keydown', key);
+  let stop = false, was = null; (function pad() { if (stop) return; requestAnimationFrame(pad); const p = [...navigator.getGamepads?.() || []].find(Boolean); if (!p) return; const y = p.axes[1] || 0, n = { u: p.buttons[12]?.pressed || y < -.6, d: p.buttons[13]?.pressed || y > .6, a: p.buttons[0]?.pressed }; if (was) { if (n.u && !was.u) move(-1); if (n.d && !was.d) move(1); if (n.a && !was.a) document.activeElement?.click?.(); } was = n; })();
+}
+</script>
 </body></html>

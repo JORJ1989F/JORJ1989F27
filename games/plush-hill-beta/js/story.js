@@ -1,20 +1,20 @@
 // Written for this game. The narrator is invented and never named.
 export const INTRO = ['The truck made it as far as the washout. After that it was on foot, and it was mostly at night.', 'It is government land. Nobody gave you leave to build here, so you built small. Ten feet by ten. No road, no light you can see from the ridge.', 'That was a few years back. The bills quit coming because they could not find you. So did everything else.', 'Now there is the cabin, and the lake, and a black and white dog named Tick who thinks this was all his idea.'];
-export const HUNTER = { title: 'A coffee can on the chopping block', body: 'Inside: a roll of bandage, some shotgun-shell matches, coffee, and a small video camera wrapped in a clean sock. There is a note.\n\n“Cut your trail looking for an elk I hit. Did not mean to find you. I will not tell anybody.\n\nA friend of mine makes films. He says if a man lived out here alone he would want to hear about it from the man. Just talk to it. It does not talk back.\n\nThat is a fine dog, in the picture by your door.”' };
+export const HUNTER = { title: 'A coffee can on the chopping block', body: 'Inside: a roll of bandage, some shotgun-shell matches, coffee, and a small video camera wrapped in a clean sock. There is a note.\n\n“Cut your trail looking for an elk I hit. Did not mean to find you. I will not tell anybody.\n\nA friend of mine makes films. He says if a bear lived out here alone he would want to hear about it from the bear. Just talk to it. It does not talk back.\n\nThat is a fine dog, in the picture by your door.”' };
 export const DIARY = {
   day: [
     [['Spring'], 'Snow is pulling back from the south side of everything. You can hear water moving again under the ice. I forget every year that it does that. I forget every year that I made it.'],
     [['Spring'], 'Found the first green thing by the creek this morning. I ate it. That is about how my springs go.'],
-    [['Summer'], 'Warm enough tonight to leave the door open. You would think a man would be easy in his mind on a night like this. Mostly I sit here and count wood.'],
+    [['Summer'], 'Warm enough tonight to leave the door open. You would think a bear would be easy in his mind on a night like this. Mostly I sit here and count wood.'],
     [['Summer'], 'People figure the hard part is winter. Winter you know what to do. It is the long evenings you have to look out for.'],
-    [['Autumn'], 'The aspens went yellow all at once, like somebody told them. I stood there with my bucket like a fool until the water got cold on my hands.'],
-    [['Autumn'], 'Geese going over. They have the right idea. I have two hands, one axe and maybe six weeks.'],
+    [['Autumn'], 'The aspens went yellow all at once, like somebody told them. I stood there with my bucket like a fool until the water got cold on my paws.'],
+    [['Autumn'], 'Geese going over. They have the right idea. I have two paws, one axe and maybe six weeks.'],
     [['Winter'], 'It quit snowing around noon and the whole place went quiet. Not peaceful quiet. The kind that leans on you.'],
     [['Winter'], 'Nineteen below by my best guess. Slept in everything I own. Tick slept on top of that.'],
     [null, 'I had a whole speech worked out this morning, splitting wood. It was pretty good. Now there is a little red light on and I have got nothing.'],
-    [null, 'Hands are bad today. Cracked right open. I am not complaining, I am just reporting.'],
+    [null, 'Paws are bad today. Cracked right open. I am not complaining, I am just reporting.'],
     [null, 'I said good morning out loud today and it startled me. Had to think how long it had been.'],
-    [null, 'Work is a mercy. You carry the water and you are just a man carrying water.']],
+    [null, 'Work is a mercy. You carry the water and you are just a bear carrying water.']],
   tick: [
     'He heard it before I did, whatever it was. He always does. I have quit arguing with him about it.',
     'I got him off a fellow who said he was no good for anything. I said well, that makes two of us.',
@@ -44,4 +44,4 @@ export const CHAPTERS = [
   { t: 'The brutal months', d: 'Keep the stove lit. Keep the dog fed. Keep talking.', g: [['winter', 'See winter come in'], ['midwinter', 'Reach the middle of winter'], ['letters3', 'Write three letters']] },
   { t: 'Breakup', d: 'Ice does not go out quietly.', g: [['spring', 'See the ice go out'], ['mail', 'Decide about the letters']] }];
 export const DREAD = ['You have not heard a voice today, and you notice.', 'You set out two cups. You put one back.', 'The clock you do not own is very loud.', 'You catch yourself listening for a car.'];
-export const TICKLINES = ['Tick leans his whole weight on your leg.', 'Tick sighs like he has been working all day.', 'Tick puts his nose under your hand until you do it again.', 'Tick thumps his tail on the ground twice. That is all you are getting.', 'Tick checks your pockets, then forgives you.'];
+export const TICKLINES = ['Tick leans his whole weight on your leg.', 'Tick sighs like he has been working all day.', 'Tick puts his nose under your paw until you do it again.', 'Tick thumps his tail on the ground twice. That is all you are getting.', 'Tick checks your pockets, then forgives you.'];

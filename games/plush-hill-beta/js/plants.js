@@ -7,10 +7,10 @@ import { SITES } from './sites.js';
 const R = Math.random;
 // name, what it is for, when it shows (from, to in seasons), what the prompt says before you know it
 export const GUIDE = {
-  yarrow: ['Yarrow', 'Flat white heads and leaves like feathers, in open meadow. Chewed up and packed into a cut, it stops the blood and keeps it clean.', .7, 2.6, 'white flowers with feathery leaves'],
+  yarrow: ['Yarrow', 'Flat white heads and leaves like feathers, in open meadow. Chewed up and packed into a cut, it stops the leak and keeps it clean.', .7, 2.6, 'white flowers with feathery leaves'],
   plantain: ['Plantain', 'Flat ribbed leaves, anywhere people have walked. Mash it onto stings, bites and rashes. It draws the heat out.', .35, 2.8, 'flat ribbed leaves'],
-  usnea: ['Old man’s beard', 'Pale green threads hanging off the trees, all year. Pack it in a dirty wound. It does what the drugstore does.', 0, 4, 'pale threads hanging off a tree'],
-  resin: ['Pine pitch', 'Hard yellow beads on scarred bark. Melt it with fat for a salve that seals a wound shut. It also makes a torch burn long.', 0, 4, 'hard amber beads on the bark'],
+  usnea: ['Old man’s beard', 'Pale green threads hanging off the trees, all year. Pack it in a dirty tear. It does what the drugstore does.', 0, 4, 'pale threads hanging off a tree'],
+  resin: ['Pine pitch', 'Hard yellow beads on scarred bark. Melt it with fat for a salve that seals a tear shut. It also makes a torch burn long.', 0, 4, 'hard amber beads on the bark'],
   willow: ['Willow', 'Thin grey stems by the water. The inner bark, boiled, takes down a fever and takes the edge off pain.', .1, 4, 'thin grey stems by the water'],
   ogrape: ['Oregon grape', 'Low, shiny, sharp leaves like holly. The berries are sour and keep off scurvy. The yellow root, boiled, settles a bad gut.', 0, 4, 'a low bush with sharp shiny leaves'],
   rosehip: ['Wild rose', 'Red hips hang on into the snow. More good in one of them than in an orange.', 1.7, 4, 'red fruit on a thorny bush'],

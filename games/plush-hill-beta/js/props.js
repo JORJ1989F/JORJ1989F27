@@ -54,7 +54,7 @@ void main(){float k=vB.y,al=vB.z;vec2 p=u;float d=9.;if(k<.5){vec2 q=vec2(abs(p.
  else if(k<4.5){float n=texture2D(uNoise,p*.21+vB.w).r;float n2=texture2D(uNoise,p*.6+vB.w*3.).g;d=length(p)/(.30+.62*n)-1.;d=min(d,length(p-vec2(.6*sin(vB.w*40.),.55*cos(vB.w*31.)))/.13-1.+n2*.5);}
  else{d=max(el(p,vec2(.36,.92)),-(abs(p.y+.12)-.05));}
  float m=smoothstep(.10,-.22,d);if(m<.01)discard;float sn=smoothstep(.25,.6,uSnow.x);vec3 L=textureLod(uSky,vec2(.5,.93),0.).rgb*1.05+uSunCol*.318*max(dot(normalize(vN),uLightDir),0.)*cloudShade(vWP)*treeShade(vWP,0.,60.);vec3 c;float a;
- if(k>3.5&&k<4.5){c=mix(vec3(.105,.006,.004),vec3(.34,.012,.010),sn);a=m*mix(.86,.92,sn);}else{float rim=smoothstep(-.05,.10,d)*step(d,.3);c=mix(vec3(.030,.021,.014),vec3(.50,.57,.70),sn);a=m*mix(.62,.72,sn)*(1.-rim*.4);}
+ if(k>3.5&&k<4.5){c=mix(vec3(.62,.58,.52),vec3(.95,.72,.78),sn)*(.7+.5*texture2D(uNoise,p*1.7+vB.w).r);a=m*mix(.86,.92,sn);}else{float rim=smoothstep(-.05,.10,d)*step(d,.3);c=mix(vec3(.030,.021,.014),vec3(.50,.57,.70),sn);a=m*mix(.62,.72,sn)*(1.-rim*.4);}
  a*=al*(1.-smoothstep(16.,34.,distance(vWP,cameraPosition)));gl_FragColor=vec4(fogIt(c*L,vWP),a);}` }); this.m = new THREE.Mesh(g, m); this.m.frustumCulled = false; this.m.renderOrder = 2; scene.add(this.m); this.dirty = true;
   }
   add(k, x, z, yaw, s, o = {}) { const h = height(x, z), e = .3, n = V(height(x - e, z) - height(x + e, z), 2 * e, height(x, z - e) - height(x, z + e)).normalize(); const q = { k, x, y: h, z, yaw, s, n, t: 0, life: o.life ?? 1500, r: Math.random(), al: o.al ?? 1, ...o }; this.L.push(q); if (this.L.length > this.cap) this.L.shift(); this.dirty = true; return q; }
