@@ -12,7 +12,7 @@ const R = Math.random, H = Math.PI / 2, O = V(330, -300, -330), dist = (a, b) =>
 const canvas = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); return c; };
 const tex = (w, h, f, rx, ry) => { const t = new THREE.CanvasTexture(canvas(w, h, f)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (rx) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); } return t; };
 const speck = (x, w, h, n, a, b = 255) => { for (let i = 0; i < n; i++) { const v = R() < .5 ? 0 : b; x.fillStyle = `rgba(${v},${v},${v},${a * R()})`; x.fillRect(R() * w, R() * h, 1 + R() * 2, 1 + R() * 2); } };
-const lit = (t, o = {}) => patch(new THREE.MeshStandardMaterial({ map: t, vertexColors: false, roughness: .9, ...o }), { key: 'setm' + (o.key || ''), snow: 0, canopy: 0 });
+const lit = (t, o = {}) => patch(new THREE.MeshStandardMaterial({ map: t, vertexColors: false, roughness: .9, ...o }), { key: 'setm' + (o.key || ''), snow: 0, canopy: 0, fcolor: '{vec3 q=vWP*230.;float w=sin(q.x+q.z)*sin(q.y+q.z*.35),d=distance(vWP,cameraPosition),f=1.-smoothstep(2.,9.,d);diffuseColor.rgb*=1.+.22*w*f;vec3 p=abs(fract(vWP/1.2)-.5);vec3 e=abs(p-.5)*1.2;float st=step(.5,fract((vWP.x+vWP.y+vWP.z)*14.));float ln=min(e.x,min(e.y,e.z));float vis=1.-smoothstep(5.,14.,d);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*.72,(1.-smoothstep(.0,.022,ln))*vis);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.70,.52),(1.-smoothstep(.004,.008,abs(ln-.030)))*st*vis*.75);}' });
 const glowM = (t, k = 1) => new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(k, k, k), toneMapped: false });
 const FONT = '"Barlow Condensed",Arial,sans-serif';
 // a pickup from before you were born: bed, cab, a long nose
