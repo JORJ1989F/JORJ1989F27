@@ -4,7 +4,7 @@ const N = { A: 0, B: 1, X: 2, Y: 3, LB: 4, RB: 5, LT: 6, RT: 7, SELECT: 8, START
 export class Pad {
   constructor(api) { this.api = api; this.active = false; this.was = []; this.rep = 0; this.dir = ''; this.tr = 0; this.last = null; }
   get() { try { return navigator.getGamepads ? [...navigator.getGamepads()].find(p => p && p.connected && p.buttons.length >= 12 && p.axes.length >= 4) : null; } catch (e) { return null; } }
-  rumble(a, ms) { const p = this.get(); if (this.active && p?.vibrationActuator?.playEffect) p.vibrationActuator.playEffect('dual-rumble', { duration: ms, strongMagnitude: clamp(a), weakMagnitude: clamp(a * .7) }).catch?.(() => { }); }
+  rumble(a, ms) {window.Rumble&&Rumble.phone(a,ms); const p = this.get(); if (this.active && p?.vibrationActuator?.playEffect) p.vibrationActuator.playEffect('dual-rumble', { duration: ms, strongMagnitude: clamp(a), weakMagnitude: clamp(a * .7) }).catch?.(() => { }); }
   use(on) { if (this.active === on) return; this.active = on; document.body.classList.toggle('pad', on); this.api.ui.pad = on; this.api.ui.ph = null; this.api.changed(on); }
   poll(dt) {
     const p = this.get(), { ui, G } = this.api; if (!p) { if (this.active) { this.use(false); Object.assign(G().pl.stick, { x: 0, y: 0, run: false }); } this.was = []; return; }
