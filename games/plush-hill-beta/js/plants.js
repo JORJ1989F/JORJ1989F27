@@ -7,24 +7,24 @@ import { SITES } from './sites.js';
 const R = Math.random;
 // name, what it is for, when it shows (from, to in seasons), what the prompt says before you know it
 export const GUIDE = {
-  yarrow: ['Yarrow', 'Flat white heads and leaves like feathers, in open meadow. Chewed up and packed into a cut, it stops the leak and keeps it clean.', .7, 2.6, 'white flowers with feathery leaves'],
+  yarrow: ['Yarrow', 'Flat white heads and leaves like feathers, in open meadow. Chewed up and packed into a cut, it stops the leak and keeps it clean. You do the chewing.', .7, 2.6, 'white flowers with feathery leaves'],
   plantain: ['Plantain', 'Flat ribbed leaves, anywhere people have walked. Mash it onto stings, bites and rashes. It draws the heat out.', .35, 2.8, 'flat ribbed leaves'],
-  usnea: ['Old man’s beard', 'Pale green threads hanging off the trees, all year. Pack it in a dirty tear. It does what the drugstore does.', 0, 4, 'pale threads hanging off a tree'],
-  resin: ['Pine pitch', 'Hard yellow beads on scarred bark. Melt it with fat for a salve that seals a tear shut. It also makes a torch burn long.', 0, 4, 'hard amber beads on the bark'],
+  usnea: ['Old man’s beard', 'Pale green threads hanging off the trees, all year. Pack it in a dirty tear. It does what the drugstore does. No old men were harmed.', 0, 4, 'pale threads hanging off a tree'],
+  resin: ['Pine pitch', 'Hard yellow beads on scarred bark. Melt it with fat for a salve that seals a tear shut. It also makes a torch burn long. So it is glue and it is fuel. Keep track of which.', 0, 4, 'hard amber beads on the bark'],
   willow: ['Willow', 'Thin grey stems by the water. The inner bark, boiled, takes down a fever and takes the edge off pain.', .1, 4, 'thin grey stems by the water'],
   ogrape: ['Oregon grape', 'Low, shiny, sharp leaves like holly. The berries are sour and keep off scurvy. The yellow root, boiled, settles a bad gut.', 0, 4, 'a low bush with sharp shiny leaves'],
   rosehip: ['Wild rose', 'Red hips hang on into the snow. More good in one of them than in an orange.', 1.7, 4, 'red fruit on a thorny bush'],
-  onion: ['Wild onion', 'Pink heads, and it smells like onion. If it does not smell like onion, it is not onion. Put it back.', .4, 1.9, 'a pink-headed plant that smells of onion'],
+  onion: ['Wild onion', 'Pink heads, and it smells like onion. If it does not smell like onion, it is not onion. Put it back. Say sorry.', .4, 1.9, 'a pink-headed plant that smells of onion'],
   balsam: ['Balsamroot', 'Yellow like a small sunflower on the dry slopes in spring. The root is big, sweet when roasted, and hard to dig.', .25, 1.3, 'a yellow flower with big grey leaves'],
   camas: ['Camas', 'Blue flowers in wet meadow. The bulbs roast up sweet, like a brown potato. Dig them while they are in flower and you can see the blue.', .3, 1.7, 'blue star flowers'],
-  deathcamas: ['Death camas', 'Grows in with the good camas. Cream-colored flowers. Once the flowers drop you cannot tell the two apart, and people have died of thinking they could.', .3, 1.7, 'cream flowers on a tall stem'],
-  nettle: ['Stinging nettle', 'Stings like fire until you boil it. Then it is the best green out here. The old stems make good strong cord.', .3, 2.5, 'a tall plant with saw-edged leaves'],
-  oak: ['Poison oak', 'Leaves of three. Red in the fall. Brush against it and you will itch for a week.', .3, 2.8, 'shiny leaves in threes'],
-  club: ['Devil’s club', 'Leaves as big as a plate and spines on everything, down in the wet shade. The spines break off in you.', .4, 2.6, 'huge leaves covered in spines'],
-  morel: ['Morel', 'Looks like a little sponge. Two weeks in spring, best where there has been a fire. Cook them.', .25, .85, 'a wrinkled mushroom like a sponge'],
-  chant: ['Chanterelle', 'Egg-yolk yellow, ridges instead of gills, under big firs in the fall. As good as anything in a restaurant.', 1.85, 2.8, 'a yellow mushroom shaped like a horn'],
-  angel: ['Destroying angel', 'Pure white, very pretty, a cup at the bottom of the stem. You feel fine for half a day. Then your liver quits.', 1.7, 2.8, 'a clean white mushroom'],
-  strawb: ['Wild strawberry', 'About as big as your fingernail and better than any you ever bought.', 1.0, 1.7, 'tiny red berries close to the ground']
+  deathcamas: ['Death camas', 'Grows in with the good camas. Cream-colored flowers. Once the flowers drop you cannot tell the two apart. The name is not a joke. It is the least funny plant out here.', .3, 1.7, 'cream flowers on a tall stem'],
+  nettle: ['Stinging nettle', 'Stings like fire until you boil it. Then it is the best green out here. The old stems make good strong cord. An apology, really.', .3, 2.5, 'a tall plant with saw-edged leaves'],
+  oak: ['Poison oak', 'Leaves of three. Red in the fall. Brush against it and you will itch for a week, in places you did not brush.', .3, 2.8, 'shiny leaves in threes'],
+  club: ['Devil’s club', 'Leaves as big as a plate and spines on everything, down in the wet shade. The spines break off in you. It is right there in the name.', .4, 2.6, 'huge leaves covered in spines'],
+  morel: ['Morel', 'Looks like a little sponge. So do you. Two weeks in spring, best where there has been a fire. Cook them.', .25, .85, 'a wrinkled mushroom like a sponge'],
+  chant: ['Chanterelle', 'Egg-yolk yellow, ridges instead of gills, under big firs in the fall. As good as anything in a restaurant, with fewer screams.', 1.85, 2.8, 'a yellow mushroom shaped like a horn'],
+  angel: ['Destroying angel', 'Pure white, very pretty, a cup at the bottom of the stem. You feel fine for half a day. Then your insides quit. If a mushroom looks like it has a halo, leave it alone.', 1.7, 2.8, 'a clean white mushroom'],
+  strawb: ['Wild strawberry', 'About as big as your fingernail and better than any you ever bought. Everything out here is trying to kill you except this.', 1.0, 1.7, 'tiny red berries close to the ground']
 };
 const leafMat = (key, o = {}) => patch(new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: o.rough ?? .6 }), { key, foliage: o.tr ?? .5, flatNormal: true, canopy: 1, snow: o.snow ?? .7, uniforms: o.u, fpars: o.fp, fcolor: (o.fc || '') + `{float n=texture2D(uNoise,vWP.xz*9.1+vWP.y*7.).r;diffuseColor.rgb*=.78+.45*n;}`, vworld: `{float hh=max(transformed.y,0.);float w=sin(uTime*2.1+mvPosition.x*1.7+mvPosition.z*1.3)*.6+sin(uTime*4.3+mvPosition.x*5.)*.25;mvPosition.xz+=uWind.xy*uWind.z*hh*hh*(.16+.16*w);}` });
 // ---------------------------------------------------------------- shapes

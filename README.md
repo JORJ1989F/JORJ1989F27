@@ -1,6 +1,6 @@
 # JORJ1989F27: Plush Hill
 
-**Plush Hill Beta** (version 0.9). Green Hill reimagined in a fantastical world of stuffed animals. Survive, craft and hide from the plush hill people.
+**Plush Hill Beta** (version 0.95). A funny survival horror in a world of stuffed animals. Survive, craft and hide from the plush hill people, with a talking care label that tells you what to do the whole time.
 
 Play: https://jorj1989f.github.io/JORJ1989F27/games/plush-hill-beta/
 
