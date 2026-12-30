@@ -15,7 +15,7 @@ export const ROADS = A ? [
   R('Between the beds', 1.8, [[-392, -300], [-330, -252], [-268, -204], [-200, -160], [-140, -104], [-70, -50]]),
   R('Haberdasher Street', 2.6, [[-70, -50], [-10, 0], [50, 44], [110, 92], [176, 132], [236, 190]]),
   R('The old motorway', 2.4, [[236, 190], [300, 236], [370, 250], [440, 290], [520, 320], [590, 336], [618, 330]]),
-  R('The causeway', 2.3, [[618, 330], [620, 372], [616, 420], [622, 470], [620, 520], [620, 560], [620, 590]].map(([x, z]) => [HX * 2 - x, z]))
+  R('The causeway', 2.3, [[618, 330], [620, 372], [616, 420], [622, 470], [638, 502], [658, 528], [664, 562], [654, 592], [636, 604], [621, 601], [620, 586], [620, 568]].map(([x, z]) => [HX * 2 - x, z]))
 ];
 export const MOTOR = { n: '', w: 1, h: 0, pts: [[9e3, 9e3], [9060, 9e3], [9120, 9e3]] };
 export const PLACES = A ? [
@@ -26,10 +26,10 @@ export const PLACES = A ? [
 ] : [
   { id: 'cabin', n: 'The cabin', x: -640, z: -580, rot: .5, r: 14, flat: 12, d: 'Ten foot by ten foot, and most of it lint.' },
   { id: 'beds', n: 'The Beds', x: -230, z: -180, rot: 0, r: 60, flat: 176, blend: 70, d: 'Everybody has been put to bed.' },
-  { id: 'marj', n: 'A very long bed', x: -372, z: -274, rot: .75, r: 14, d: 'You know who.' },
-  { id: 'button', n: 'The Button', x: 74, z: 34, rot: .4, r: 22, d: 'It used to hold the city on.' },
+  { id: 'marj', n: 'A very long bed', x: -372, z: -274, rot: .75, r: 14, flat: 11, blend: 18, d: 'You know who.' },
+  { id: 'button', n: 'The Button', x: 74, z: 34, rot: .4, r: 22, flat: 16, blend: 26, d: 'It used to hold the city on.' },
   { id: 'shop', n: 'Haberdasher Street', x: 130, z: 104, rot: .7, r: 40, flat: 60, blend: 40, d: 'They only move when you are not looking.' },
-  { id: 'reels', n: 'The fallen reels', x: 440, z: 288, rot: 0, r: 26, d: 'It was close to transport.' },
+  { id: 'reels', n: 'The fallen reels', x: 440, z: 288, rot: 0, r: 26, flat: 24, blend: 30, d: 'It was close to transport.' },
   { id: 'house', n: 'Threadneedle House', x: HX, z: HZ - 16, rot: 0, r: 30, flat: 38, blend: 16, y0: 4.6, d: 'Still here.' }
 ];
 const FAR = { id: 'far', x: 9e4, z: 9e4, rot: 0, y: 0, r: 1, pool: 1, wy: -99, clr: 0 };
