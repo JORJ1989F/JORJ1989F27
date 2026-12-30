@@ -10,12 +10,21 @@ export const U = {
   uFog: { value: new THREE.Vector4(.0002, .03, 0, 1 / 9000) }, uCover: { value: .3 }, uCloudOff: { value: new THREE.Vector2() },
   uCab: { value: new THREE.Vector4(0, 0, 1, 0) }, uCabB: { value: new THREE.Vector4(2.6, 0, 2.1, 3) },
   uWin: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] },
-  uPIn: { value: [1, 0, .5] }, uNoise: { value: null }, uHz: { value: null }, uWinG: { value: new THREE.Vector3() }, uCanopy: { value: null }, uEnvI: { value: 1 }, uYear: { value: 1 }, uSet: { value: 0 },
+  uPIn: { value: [1, 0, .5] }, uNoise: { value: null }, uHz: { value: null }, uWinG: { value: new THREE.Vector3() }, uCanopy: { value: null }, uEnvI: { value: 1 }, uYear: { value: 1 }, uSet: { value: 0 }, uTrip: { value: new THREE.Vector4(0, 0, 0, 0) },
   uGrassA: { value: new THREE.Color() }, uGrassB: { value: new THREE.Color() }, uDry: { value: 0 }, uLeaf: { value: new THREE.Color() }, uLeafAmt: { value: 1 }, uGreen: { value: new THREE.Color(1, 1, 1) },
 };
 
 const COMMON = /* glsl */`
-uniform float uTime,uWet,uCover,uEnvI,uYear,uSet; uniform vec4 uWind,uSnow,uFog,uCab,uCabB,uWin[3]; uniform vec3 uSunDir,uSunCol,uLightDir; uniform vec2 uCloudOff; uniform sampler2D uSky,uNoise,uCanopy,uHz; uniform float uPIn[3]; uniform vec3 uWinG; uniform vec4 uRmA[4],uRmB[4];
+uniform float uTime,uWet,uCover,uEnvI,uYear,uSet; uniform vec4 uWind,uSnow,uFog,uCab,uCabB,uWin[3]; uniform vec3 uSunDir,uSunCol,uLightDir; uniform vec2 uCloudOff; uniform sampler2D uSky,uNoise,uCanopy,uHz; uniform float uPIn[3]; uniform vec3 uWinG; uniform vec4 uRmA[4],uRmB[4],uTrip;
+vec3 tripV(vec3 p){vec3 d=p-cameraPosition,o=vec3(0.);float L=length(d.xz)+1e-3,n=smoothstep(1.4,9.,L),t=uTrip.z,h=max(d.y+1.6,0.);
+ if(uTrip.y<1.5){o.xz=vec2(sin(p.x*.21+t*.8+p.y*.3),cos(p.z*.19+t*.7+p.y*.34))*(.06+.07*min(h,14.));o.y=.30*sin(L*.33-t*1.05);}
+ else if(uTrip.y<2.5){float q=min(L,140.);o.y=q*q*.0030*(.62+.38*sin(t*.11));o.xz=vec2(sin(t*.5+p.z*.11),cos(t*.43+p.x*.12))*.05*min(h,16.);}
+ else if(uTrip.y<3.5){float f=abs(fract((p.x+p.z)*.045+t*.02)-.5)*4.-1.;o.y=.55*f+d.x*.10*sin(t*.14);o.x=.5*f;}
+ else if(uTrip.y<4.5){float a=min(L,90.)*.010*sin(t*.17),s=sin(a),c=cos(a);o.xz=vec2(c*d.x-s*d.z,s*d.x+c*d.z)-d.xz;o.y=sin(atan(d.z,d.x)*6.+t*.8)*min(L,60.)*.05;}
+ else if(uTrip.y<5.5){float q=min(h,18.);o.xz=-d.xz/L*q*q*.030*smoothstep(4.,16.,L)*(.7+.3*sin(t*.4+p.x));o.y=-q*.05;}
+ else if(uTrip.y<6.5){float b=abs(sin(t*2.35+floor(p.x*.07)*1.7+floor(p.z*.07)*2.3));o.y=min(h,16.)*.13*(b-.4);o.xz=vec2(sin(t*2.35+p.y*.8),0.)*.03*min(h,14.);}
+ else{o.y=1.25*sin(L*.15-t*.85)*smoothstep(4.,24.,L);o.xz=vec2(sin(p.y*.35+t*.6),cos(p.y*.31+t*.5))*.09*min(h,16.);}
+ return o*uTrip.x*n;}
 float roomIn(vec3 p){float r=0.;for(int i=0;i<4;i++){vec2 q=p.xz-uRmA[i].xy;q=vec2(uRmA[i].z*q.x-uRmA[i].w*q.y,uRmA[i].w*q.x+uRmA[i].z*q.y);vec2 e=uRmB[i].xy-abs(q);r=max(r,smoothstep(-.02,.35,min(e.x,e.y))*step(uRmB[i].z,p.y)*step(p.y,uRmB[i].w));}return r;}
 
 float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
@@ -57,6 +66,7 @@ export function patch(m, o = {}) {
 mvPosition=instanceMatrix*mvPosition;
 #endif
 mvPosition=modelMatrix*mvPosition;${o.vworld || ''}
+if(uTrip.x>.001)mvPosition.xyz+=tripV(mvPosition.xyz);
 vWP=mvPosition.xyz;${o.fade ? `
 #ifdef USE_INSTANCING
 vLodD=distance(instanceMatrix[3].xz,cameraPosition.xz);vBY=instanceMatrix[3].y;
@@ -234,6 +244,6 @@ void main(){vec2 u=vUv;vec2 q=u-.5;if(uFrost>0.){vec4 n=texture(uNoise,u*vec2(1.
     const ex = this.exM.uniforms; ex.uT.value = b[4].texture; ex.uP.value = this.expo[0].texture; ex.uR.value.z = this.t++ < 3 ? 1 : 1 - Math.exp(-dt * 1.6); blit(r, this.exM, this.expo[1]); this.expo.reverse();
     const U2 = this.up.uniforms; src = b[5]; for (let i = 4; i >= 0; i--) { U2.uT.value = src.texture; U2.uB.value = b[i].texture; U2.uS.value.set(1 / src.width, 1 / src.height); blit(r, this.up, u[i]); src = u[i]; }
     const ry = this.ray.uniforms; ry.uT.value = b[1].texture; ry.uD.value = main.depthTexture; ry.uSun.value.copy(sunS); ry.uI.value = this.rays ? sunI : 0; ry.uAs.value = cam.aspect; blit(r, this.ray, this.ry);
-    const f = this.fin.uniforms; f.uT.value = T ? T.resolve(r, main, cam, this.t < 2) : main.texture; f.uAO.value = this.near.a1.texture; f.uAoI.value = this.ao ? 1 : 0; f.uBl.value = u[0].texture; f.uBw.value = u[3].texture; f.uVo.value = vol; f.uVoI.value = vol ? 1 : 0; if (vol) f.uVs.value.set(this.near.v1.width, this.near.v1.height); f.uFogA.value = U.uFog.value.x * .9; f.uRy.value = this.ry.texture; f.uE.value = this.expo[0].texture; f.uPx.value.set(1 / (T ? this.W : main.width), 1 / (T ? this.H : main.height)); f.uSharp.value = T ? .30 + .24 * clamp01((this.W / main.width - 1) * 1.4) : .22; blit(r, this.fin, null);
+    const f = this.fin.uniforms; f.uT.value = T ? T.resolve(r, main, cam, this.t < 2) : main.texture; f.uAO.value = this.near.a1.texture; f.uAoI.value = this.ao ? 1 : 0; f.uBl.value = u[0].texture; f.uBw.value = u[3].texture; f.uVo.value = vol; f.uVoI.value = vol ? 1 : 0; if (vol) f.uVs.value.set(this.near.v1.width, this.near.v1.height); f.uFogA.value = U.uFog.value.x * .9; f.uRy.value = this.ry.texture; f.uE.value = this.expo[0].texture; f.uPx.value.set(1 / (T ? this.W : main.width), 1 / (T ? this.H : main.height)); f.uSharp.value = T ? .30 + .24 * clamp01((this.W / main.width - 1) * 1.4) : .22; if (this.trip?.on) { blit(r, this.fin, this.trip.into(this.W, this.H)); this.trip.draw(this, cam); } else blit(r, this.fin, null);
   }
 }
