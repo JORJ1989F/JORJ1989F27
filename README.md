@@ -1,6 +1,6 @@
 # JORJ1989F27: Plush Hill
 
-**Plush Hill Beta** (version 1.1). A funny survival horror in a world of stuffed animals. Survive, craft and hide from the plush hill people, with a talking care label that tells you what to do the whole time.
+**Plush Hill Beta** (version 1.2). A funny survival horror in a world of stuffed animals. Survive, craft and hide from the plush hill people, with a talking care label that tells you what to do the whole time.
 
 **Watch the whole story:** the entire story as a film of about 24 minutes, in 4K, played live by the toys and told by a recorded British narrator. Choose it on the title page, or open https://jorj1989f.github.io/JORJ1989F27/games/plush-hill-beta/?story=4k
 

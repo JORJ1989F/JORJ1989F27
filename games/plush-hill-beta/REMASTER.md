@@ -1,4 +1,4 @@
-# Plush Hill Beta 1.1
+# Plush Hill Beta 1.2
 A funny survival horror about stuffed animals. Green Hill sewn again from cloth, made from Green Hill 5.2. Produced by Jack Orville Rose Jr
 
 The guide (js/guide.js): your care label, a talking tag in the corner. It always shows what to do now, how, which way and how far, and three other things you can do right there. A floating button marks the thing itself. H asks for something else to do; the journal lists everything and has a Guide me button. It turns red when something is after you. In the menus it stitches gold around the row you came for, and after a death it says what to do next time. It names the right buttons for keyboard, controller or touch. Settings, Play: everything, only what to do now, or off.
@@ -8,6 +8,12 @@ The script: rewritten from end to end. Harrow was a toy town with glitter in the
 Look: Seamrippers-style stuffed toys in a quilted valley. Teal and plum trees, corduroy trunks, button creek beds, a dyed sky and a button moon. Rules, places, recipes, builds, speeds and damage are Green Hill's.
 
 Cast: you, a tan bear. Tick, a black and white dog. The mare, with yarn mane. Hill people: the big one is a bear, the tall ones are hares, the little ones are mice, the Mother is a horned ewe. Wren is a cat.
+
+Marjorie: before the lockdown you had a wife, and she was a giraffe. She lived in your house with her neck through the roof. She opens the story, she writes, and she turns up at the end. She is modelled for this game in three plush pieces so that she can bend down to people (js/stage.js, mdl/gbody, gneck, ghead).
+
+Twenty-three new scenes (js/scenes.js, js/shows.js, js/svoice.js): acted, filmed and spoken, 155 recorded lines. In the game twelve of them come in order, night by night, and the others wait at a place: the truck, the hot spring, Station 9, Harrow, the lava tube, the Hollow, your first night out, the first hard winter. Each plays only when nothing is after you, and puts you back exactly where you were. Space skips one. Switch them off in Settings. All of them are in the story film too.
+
+The trailer: trailer.mp4, ninety seconds, on the title screen.
 
 Your paws: stuffed, stubby and furry, with a seam up the arm, a sewn-on patch, suede pads, three claws in black thread, and a red knitted sleeve. They were hands. They are not any more.
 
