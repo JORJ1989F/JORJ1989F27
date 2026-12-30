@@ -1,4 +1,4 @@
-# Plush Hill Beta 0.98
+# Plush Hill Beta 0.99
 A funny survival horror about stuffed animals. Green Hill sewn again from cloth, made from Green Hill 5.2. Produced by Jack Orville Rose Jr
 
 The guide (js/guide.js): your care label, a talking tag in the corner. It always shows what to do now, how, which way and how far, and three other things you can do right there. A floating button marks the thing itself. H asks for something else to do; the journal lists everything and has a Guide me button. It turns red when something is after you. In the menus it stitches gold around the row you came for, and after a death it says what to do next time. It names the right buttons for keyboard, controller or touch. Settings, Play: everything, only what to do now, or off.
@@ -8,6 +8,12 @@ The script: rewritten from end to end. Harrow was a toy town with glitter in the
 Look: Seamrippers-style stuffed toys in a quilted valley. Teal and plum trees, corduroy trunks, button creek beds, a dyed sky and a button moon. Rules, places, recipes, builds, speeds and damage are Green Hill's.
 
 Cast: you, a tan bear. Tick, a black and white dog. The mare, with yarn mane. Hill people: the big one is a bear, the tall ones are hares, the little ones are mice, the Mother is a horned ewe. Wren is a cat.
+
+Seven things you should not eat (js/trip.js, js/trips.js, js/tripfx.js): a tea, a mushroom, a leaf, a tin of dust, a berry, some taffy and a toad. All invented. Each takes five minutes, and each changes the whole picture, moves the world itself, bends every sound in the game, plays its own tune, brings its own visitors, talks to you, and gives you four things to do. The guide leads you to all of them. In free roam they are in the pause menu under Season, time and weather. Settings, Play: the full five minutes, gentle, or words and music only. Nothing flashes.
+
+One hundred jumpscares (js/fright.js, js/frights.js): thirteen ways of arriving, a hundred different visitors, about eighty different noises, and a dry word from your label after each. The journal keeps count. Settings, Play: all of them, now and then, or none.
+
+One hundred odd jobs (js/deeds.js, js/oddjobs.js): thirty one strange things standing about in the woods, thirty eight things to do out at the places, and the rest wherever you are. The guide offers the nearest and the most timely; the journal lists every one with a Guide me button. Some of them set off the matching jumpscare a few seconds later.
 
 Watch the whole story (js/tell.js, js/reel.js, js/voice.js, voice/): the entire story as a film of about 24 minutes, in fourteen chapters. It is not a video. The game plays it live, with a cast (js/reel.js holds the script, the staging and every camera move), mouths that move with the recorded voices, captions, a lens that focuses, and seven tunes written for it. Title menu, Watch the whole story: Play in 4K runs at Ultra detail and 3840 by 2160 and puts your own settings back afterwards; or play it at your own settings, or start from any chapter. Add ?story=4k to the address to land on it. It never touches a saved game. Space pauses, the arrows change chapter, C hides captions, M mutes, Escape leaves.
 
