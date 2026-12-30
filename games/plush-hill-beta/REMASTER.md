@@ -1,4 +1,4 @@
-# Plush Hill Beta 1.0
+# Plush Hill Beta 1.1
 A funny survival horror about stuffed animals. Green Hill sewn again from cloth, made from Green Hill 5.2. Produced by Jack Orville Rose Jr
 
 The guide (js/guide.js): your care label, a talking tag in the corner. It always shows what to do now, how, which way and how far, and three other things you can do right there. A floating button marks the thing itself. H asks for something else to do; the journal lists everything and has a Guide me button. It turns red when something is after you. In the menus it stitches gold around the row you came for, and after a death it says what to do next time. It names the right buttons for keyboard, controller or touch. Settings, Play: everything, only what to do now, or off.
@@ -8,6 +8,12 @@ The script: rewritten from end to end. Harrow was a toy town with glitter in the
 Look: Seamrippers-style stuffed toys in a quilted valley. Teal and plum trees, corduroy trunks, button creek beds, a dyed sky and a button moon. Rules, places, recipes, builds, speeds and damage are Green Hill's.
 
 Cast: you, a tan bear. Tick, a black and white dog. The mare, with yarn mane. Hill people: the big one is a bear, the tall ones are hares, the little ones are mice, the Mother is a horned ewe. Wren is a cat.
+
+Your paws: stuffed, stubby and furry, with a seam up the arm, a sewn-on patch, suede pads, three claws in black thread, and a red knitted sleeve. They were hands. They are not any more.
+
+The camcorder: the story film now looks like a tape somebody left behind, with a shaky hold, tape noise, a REC display and green night shots. Switch it off with Camcorder at the bottom of the film, or in Settings.
+
+The trailer studio (js/film.js, js/filmlist.js): open index.html?film and your own graphics card films the ninety-second trailer from the real game and hands you the MP4. It never touches your save.
 
 Seven things you should not eat (js/trip.js, js/trips.js, js/tripfx.js): a tea, a mushroom, a leaf, a tin of dust, a berry, some taffy and a toad. All invented. Each takes five minutes, and each changes the whole picture, moves the world itself, bends every sound in the game, plays its own tune, brings its own visitors, talks to you, and gives you four things to do. The guide leads you to all of them. In free roam they are in the pause menu under Season, time and weather. Settings, Play: the full five minutes, gentle, or words and music only. Nothing flashes.
 

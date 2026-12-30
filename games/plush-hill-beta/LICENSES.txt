@@ -38,5 +38,6 @@ Shaped and posed from the MakeHuman base mesh and shape targets (makehumancommun
 Changed for Plush Hill Beta
 The stuffed animals, hill people, paws, cloth ground, bark, timber, giant sewing things, cut screens and pictures were made for this game.
 The snow surface and one scanned rock are from Poly Haven and ambientCG (CC0). Leaf shapes and two rocks are from EZ-Tree (MIT).
-Your sleeves keep shapes from the MakeHuman base mesh (CC0).
+Your paws, arms and legs were modelled for this game.
+The trailer studio writes its MP4 files with mp4-muxer by Vanilagy (MIT), in vendor/LICENSE-mp4-muxer.txt.
 Bagel Fat One typeface: SIL Open Font License 1.1, in fonts/LICENSE-bagel-fat-one.txt.

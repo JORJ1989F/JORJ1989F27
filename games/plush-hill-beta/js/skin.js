@@ -4,7 +4,7 @@ import { patch } from './gfx.js';
 import { FURV, FURF, FURL, furPush } from './fur.js';
 import { furIndex } from './animals.js';
 // what is on your arms and legs: colour, weave (0 wool plaid, 1 canvas, 2 nylon, 3 suede, 4 knit, 5 denim, 6 waffle cotton, 7 fur)
-export const CLOTH = { longjohns: [[.50, .46, .38], 6], woolshirt: [[.30, .035, .028], 0], sweater: [[.40, .36, .28], 4], canvas: [[.235, .150, .070], 1], parka: [[.030, .055, .095], 2], coat: [[.20, .115, .055], 3], bearcoat: [[.085, .050, .030], 7], jeans: [[.050, .080, .145], 5], snowpants: [[.045, .048, .055], 2], buckskin: [[.30, .19, .095], 3], waders: [[.040, .048, .034], 2] };
+export const CLOTH = { longjohns: [[.50, .46, .38], 6], woolshirt: [[.30, .035, .028], 0], sweater: [[.40, .36, .28], 4], canvas: [[.34, .045, .035], 4], parka: [[.030, .055, .095], 2], coat: [[.20, .115, .055], 3], bearcoat: [[.085, .050, .030], 7], jeans: [[.050, .080, .145], 5], snowpants: [[.045, .048, .055], 2], buckskin: [[.30, .19, .095], 3], waders: [[.040, .048, .034], 2] };
 export function skinMat(limb = 0) {
   const u = { uDirtL: { value: 0 }, uCold: { value: 0 }, uGlove: { value: 0 }, uSlv: { value: new THREE.Vector3(.235, .150, .070) }, uSlvP: { value: 1 }, uDens: { value: 420 }, uFurN: { value: 1 } };
   const mk = fur => { const m0 = new THREE.MeshStandardMaterial({ roughness: .55 }); if (fur) m0.defines = { ...m0.defines, FUR: 1 }; return patch(m0, { key: 'paw' + (fur ? 'S' : ''), snow: 0, uniforms: u, vpars: FURV.replace('varying float vG,vH,vFL','varying vec4 vG;varying float vH,vFL') + 'varying vec3 vR;', vmain: `vC=aC.rgb;vG=aG;vR=vRP=position;vFL=aC.a;vH=0.;

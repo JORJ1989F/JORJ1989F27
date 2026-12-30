@@ -107,5 +107,29 @@ export class TripFX {
   // the finished picture goes into into(), and comes out of draw() a different picture
   into(W, H) { this.size(W, H); return this.a[0]; }
   draw(P, cam) { const u = this.ps[this.m_].uniforms, [s, a, b] = this.a; if (this.fresh) { this.fresh = 0; this.copy ||= pass('uniform sampler2D uT;void main(){o=vec4(textureLod(uT,vUv,0.).rgb,1.);}', { uT: { value: null } }); this.copy.uniforms.uT.value = s.texture; blit(this.r, this.copy, a); }
-    u.uT.value = s.texture; u.uP.value = a.texture; u.uD.value = P.main.depthTexture; u.uIV.value.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse).invert(); u.uCam.value.setFromMatrixPosition(cam.matrixWorld); u.uPx.value.set(1 / b.width, 1 / b.height); u.uAs.value = cam.aspect; u.uK.value = this.k; u.uG.value = this.g || 0; u.uTm.value = this.t || 0; u.uB.value = this.b || 0; u.uHold.value = this.hold; blit(this.r, this.ps[this.m_], b); this.copy ||= pass('uniform sampler2D uT;void main(){o=vec4(textureLod(uT,vUv,0.).rgb,1.);}', { uT: { value: null } }); this.copy.uniforms.uT.value = b.texture; blit(this.r, this.copy, null); this.a = [s, b, a]; }
+    u.uT.value = s.texture; u.uP.value = a.texture; u.uD.value = P.main.depthTexture; u.uIV.value.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse).invert(); u.uCam.value.setFromMatrixPosition(cam.matrixWorld); u.uPx.value.set(1 / b.width, 1 / b.height); u.uAs.value = cam.aspect; u.uK.value = this.k; u.uG.value = this.g || 0; u.uTm.value = this.t || 0; u.uB.value = this.b || 0; u.uHold.value = this.hold; blit(this.r, this.ps[this.m_], b); this.copy ||= pass('uniform sampler2D uT;void main(){o=vec4(textureLod(uT,vUv,0.).rgb,1.);}', { uT: { value: null } }); this.copy.uniforms.uT.value = b.texture; blit(this.r, this.copy, this.out || null); this.a = [s, b, a]; }
+}
+// ------------------------------------------------------------------ the camcorder: a tape somebody found in a coffee can
+// soft picture, colour that lags behind the light, tape noise, a bad tracking head, green night mode. It never flashes: the noise is fine grain and the bands are faint.
+const TAPE = `uniform sampler2D uT,uP;uniform vec2 uPx;uniform float uTm,uAs,uN,uGl,uK,uLow;
+float h1(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+float vn(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h1(vec2(i,3.)),h1(vec2(i+1.,3.)),f);}
+vec3 T(vec2 u){return textureLod(uT,clamp(u,.001,.999),0.).rgb;}
+void main(){vec2 u=vUv,q=u-.5;float L=480.,ln=floor(u.y*L),r2=dot(q*vec2(1.,.8),q*vec2(1.,.8));u=.5+q*(1.+uK*.055*r2*4.-uK*.012);
+ float fr=floor(uTm*30.);float jit=(h1(vec2(ln,fr))-.5)*.0011*uK;float band=smoothstep(.045,.0,abs(fract(u.y*.5-uTm*.055)-.5)-.0);jit+=band*.0045*uK*(vn(ln*.4+uTm*30.)-.5);
+ float gl=uGl*uK;float roll=gl*smoothstep(.55,1.,vn(u.y*7.+uTm*9.));jit+=roll*(.055*(vn(ln*.12+fr)-.5));u.y+=gl*.018*sin(uTm*40.)*.5;float hs=smoothstep(.020,.0,vUv.y)*uK;jit+=hs*(.03+.05*(h1(vec2(ln,fr+9.))-.5));u.x+=jit;
+ float w=uPx.x*1.4*uK;vec3 c=vec3(0.);float y0=0.;for(int i=-3;i<=3;i++){vec3 s=T(u+vec2(float(i)*w*2.2+w*2.5,0.));c+=s;}c/=7.;for(int i=-1;i<=1;i++)y0+=dot(T(u+vec2(float(i)*w*.8,0.)),vec3(.299,.587,.114));y0/=3.;float ys=dot(T(u-vec2(w*2.2,0.)),vec3(.299,.587,.114));float y=y0+(y0-ys)*.32*uK;
+ vec3 o0=T(u);float cy=dot(c,vec3(.299,.587,.114));vec3 v=y+(c-cy)*mix(1.,.86,uK);v=mix(o0,v,uK);
+ float n=(h1(vec2(floor(vUv.x*720.),ln)+fract(uTm*7.31)*61.)-.5),lo=1.-smoothstep(.05,.45,y);v+=n*uK*(.045+.10*lo*uLow+.10*band);
+ float dr=step(.99925,h1(vec2(ln,fr*1.7)))*step(h1(vec2(ln,fr+3.)),vUv.x)*step(vUv.x,h1(vec2(ln,fr+3.))+.10);v=mix(v,vec3(.72),dr*.45*uK);
+ v*=1.-.075*uK*(.5+.5*cos(vUv.y*L*6.28318));v=mix(v,v*.93+vec3(.030,.030,.040),uK);v=mix(v,pow(max(v,0.),vec3(.94))*vec3(1.02,1.,.965),uK);
+ if(uN>.001){float g=pow(clamp(dot(o0,vec3(.4,.5,.1))*2.1+.03,0.,1.),.72);g+=n*.15;float ce=1.-smoothstep(.10,.62,r2*2.6);vec3 nv=vec3(.18,1.,.36)*g*(.30+.95*ce)+vec3(.0,.02,.0);v=mix(v,nv,uN);}
+ v*=1.-uK*.62*smoothstep(.12,.46,r2);v=mix(v,vec3(h1(vec2(floor(vUv.x*300.),ln+fr)))*.5,hs*.55);v=mix(v,textureLod(uP,vUv,0.).rgb,.16*uK);o=vec4(clamp(v,0.,1.),1.);}`;
+export class CamFX extends TripFX {
+  constructor(E) { super(E); this.k = 1; this.n = 0; this.gl = 0; this.low = 0; this.tm = 0; this.show = true; }
+  get on() { return this.show && this.k > .002; }
+  into(W, H) { this.size(W, H); return this.inner?.on ? this.inner.into(W, H) : this.a[0]; }
+  cut(v = 1) { this.gl = Math.max(this.gl, v); }
+  tick(dt) { this.tm += dt; this.gl = Math.max(0, this.gl - dt * 3.2); }
+  draw(P, cam) { if (this.inner?.on) { this.inner.out = this.a[0]; this.inner.draw(P, cam); this.inner.out = null; } this.pt ||= pass(TAPE, { uT: { value: null }, uP: { value: null }, uPx: { value: new THREE.Vector2() }, uTm: { value: 0 }, uAs: { value: 1 }, uN: { value: 0 }, uGl: { value: 0 }, uK: { value: 1 }, uLow: { value: 0 } }); this.copy ||= pass('uniform sampler2D uT;void main(){o=vec4(textureLod(uT,vUv,0.).rgb,1.);}', { uT: { value: null } }); const [s, a, b] = this.a, u = this.pt.uniforms; if (this.fresh) { this.fresh = 0; this.copy.uniforms.uT.value = s.texture; blit(this.r, this.copy, a); } u.uT.value = s.texture; u.uP.value = a.texture; u.uPx.value.set(1 / 1280, 1 / 720); u.uTm.value = this.tm; u.uN.value = this.n; u.uGl.value = this.gl; u.uK.value = this.k; u.uLow.value = this.low; blit(this.r, this.pt, b); this.copy.uniforms.uT.value = b.texture; blit(this.r, this.copy, null); this.a = [s, b, a]; void P; }
 }
