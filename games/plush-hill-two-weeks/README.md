@@ -1,4 +1,4 @@
-# Plush Hill: Two Weeks (version 0.3)
+# Plush Hill: Two Weeks (version 0.4)
 
 The fortnight before Plush Hill Beta. You are a stuffed bear with a giraffe for a wife and a job in soft goods. Moths have been seen in the wool district, and everybody is to go home for two weeks.
 
@@ -7,6 +7,7 @@ The fortnight before Plush Hill Beta. You are a stuffed bear with a giraffe for 
 - Stuffing, food, warmth and nerve. Bins to search, buttons to spend, a camp under the motorway, and a truck with one careful owner.
 - Giant moths that come to light, the unstuffed, who come to you, and the Mother of Moths.
 - Forty-four people to meet, twenty-five errands to run for them, and more than eighty acted scenes.
+- Eleven kinds of jumpscare, with a setting for all of them, a few, or none.
 - People who talk, with recorded voices, in scenes with their own camera.
 
 Open `index.html` from a web server, or through GitHub Pages. It uses the engine, textures and models in `../plush-hill-beta/`, so keep the two folders next to each other.
