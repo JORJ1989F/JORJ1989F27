@@ -1,0 +1,13 @@
+# Plush Hill: Two Weeks (version 0.1)
+
+The fortnight before Plush Hill Beta. You are a stuffed bear with a giraffe for a wife and a job in soft goods. Moths have been seen in the wool district, and everybody is to go home for two weeks.
+
+- One map, 2048 m by 2048 m, twice the ground of the first game: a cloth city of 64 blocks, the suburbs, a harbour, a river, a motorway on cotton reels, farms, Little Hemming, and the hills.
+- Fourteen days from start to finish, told by a care label that always says what to do next.
+- Stuffing, food, warmth and nerve. Bins to search, buttons to spend, a camp under the motorway, and a truck with one careful owner.
+- Giant moths that come to light, the unstuffed, who come to you, and the Mother of Moths.
+- People who talk, with recorded voices, in scenes with their own camera.
+
+Open `index.html` from a web server, or through GitHub Pages. It uses the engine, textures and models in `../plush-hill-beta/`, so keep the two folders next to each other.
+
+Produced by Jack Orville Rose Jr. Third-party credits are in `../plush-hill-beta/LICENSES.txt`. The voices are Kokoro (Apache 2.0).
