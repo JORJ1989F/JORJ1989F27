@@ -61,6 +61,7 @@ export function plantTrees() { // positions only; shared with the ground shading
     const X = (i + .15 + r() * .7) * S - HALF, Z = (j + .15 + r() * .7) * S - HALF, q = r(), s0 = r(), s1 = r(), s2 = r(); if (Math.abs(X) > 1018 || Math.abs(Z) > 1018) continue; const rr = Math.hypot(X, Z); if (rr < 9) continue; let f = forest(X, Z) * .56;
     const edge = meadow(X, Z); const asp = fbm(X / 75 + 30, Z / 75, 2); if (asp > .16 && edge > .12 && edge < .85 && rr > 24 && clearing(X, Z) < .3) f = Math.max(f, .42); if (rr > 18 && rr < 40 && clearing(X, Z) > .4 && q < .035 && X > -12) f = 1; if (q > f) continue; if (lakeS(X, Z) < 1.07) continue; const [d, ci] = creekNear(X, Z); if (ci >= 0 && d < creek.w[ci] + 2.6) continue; if (pathOld(X, Z) < 2.1) continue;
     const y0 = height(X, Z); if (y0 < .5) continue; const dry = fbm(X / 160 - 9, Z / 160, 2) + (y0 - 20) * .004; let k; if (asp > .10 && (edge > .10 || s0 < .25) && s0 < .85) k = 4 + (s1 < .5 ? 0 : 1); else if (s0 > .965) k = 6; else k = dry > .02 ? (s0 < .72 ? 2 + (s1 < .5 ? 0 : 1) : s1 < .5 ? 0 : 1) : (s0 < .82 ? (s1 < .5 ? 0 : 1) : 2 + (s1 < .5 ? 0 : 1));
+    if (window.SNAGS) k = 6;
     let c = .72 + s2 * .55; if (k < 2 && s2 < .24) c = .16 + s2 * 1.3; if (k >= 4 && k < 6) c = .62 + s2 * .5; x.push(X); z.push(Z); y.push(y0 - .05); rot.push(r() * 6.283); sc.push(c); kind.push(k); const s = k < 2 ? 0 : k < 4 ? 1 : k < 6 ? 2 : 3; sp.push(s); shadeR.push([3.9, 3.7, 3.6, 1][s] * c);
   }
   const n0 = x.length, big = -1;
