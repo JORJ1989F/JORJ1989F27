@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><script src="../shared/screen.js" data-game="plush-hill-one-too-many"></script><meta charset="utf-8"><script src="../shared/stamp.js" data-updated="2026-12-30 12:42 ET" defer></script><script src="../shared/rumble.js"></script>
+<html lang="en"><head><script src="../shared/screen.js" data-game="plush-hill-one-too-many"></script><meta charset="utf-8"><script src="../shared/stamp.js" data-updated="2026-12-30 12:54 ET" defer></script><script src="../shared/rumble.js"></script>
 <script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script>
 <title>Plush Hill: One Too Many</title>
 <script>/* two maps: the one you remember, and the one you are in */(function(){var q=new URLSearchParams(location.search),d=null;try{d=JSON.parse(localStorage.getItem("plushhill-toomany.v1"))}catch(e){}window.PHMAP=q.get("m")||(d&&d.part===2&&!d.over?"B":"A");window.SNAGS=window.PHMAP==="B";window.FOLKB="../plush-hill-two-weeks/"})()</script>
@@ -34,6 +34,7 @@
 #seams{position:fixed;inset:0;z-index:3;pointer-events:none}#seams i{position:absolute;width:3px;height:44px;background:#1a0f0c;border-radius:2px;box-shadow:0 0 0 1px #7a1c1466}
 #whisp{position:fixed;left:50%;top:26%;transform:translateX(-50%);z-index:6;width:min(760px,84vw);text-align:center;font-size:clamp(20px,2.3vw,30px);color:#efe6d4;text-shadow:0 0 14px #000,0 0 4px #000;pointer-events:none;transition:opacity .5s;letter-spacing:.01em}#whisp.go{opacity:0}#whisp.bad{color:#d9786a}#eyeh{position:absolute;left:24px;bottom:22px;font-size:14px;color:var(--dim)}.cine #whisp{top:18%}
 #label{background:#e2d8c2}#fade{background:#060404}#fade h2{font-size:clamp(40px,6vw,76px)}#card{background:none;transition:opacity 1.6s;text-shadow:0 2px 18px #000}#card.on{transition:opacity .9s}
+#menu.title,#menu.end{justify-content:safe flex-end}#menu h1{font-size:clamp(38px,min(9vw,13vh),116px)}@media(max-height:820px){#menu{gap:9px;padding-top:18px;padding-bottom:34px}#menu nav{gap:6px}#menu button,#menu nav a{min-height:36px;padding:6px 16px}#menu.title p{font-size:15px;line-height:1.35}}
 #open{position:fixed;inset:0;z-index:45;background:#060404;display:grid;place-items:center;text-align:center}#open button{background:none;border:0;color:var(--ink);font:600 clamp(34px,5vw,60px)/1 "Barlow Condensed",sans-serif;padding:20px 30px;outline-offset:6px}#open p{color:var(--dim)}
 </style></head><body>
 <canvas id="c" aria-label="Game view"></canvas><div id="bx"></div><div id="slats"></div><div id="seams"></div><div id="lids"><i></i><i></i></div><div id="whisp" hidden></div>
