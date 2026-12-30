@@ -1,4 +1,4 @@
-# Plush Hill Beta 1.2
+# Plush Hill Beta 1.3
 A funny survival horror about stuffed animals. Green Hill sewn again from cloth, made from Green Hill 5.2. Produced by Jack Orville Rose Jr
 
 The guide (js/guide.js): your care label, a talking tag in the corner. It always shows what to do now, how, which way and how far, and three other things you can do right there. A floating button marks the thing itself. H asks for something else to do; the journal lists everything and has a Guide me button. It turns red when something is after you. In the menus it stitches gold around the row you came for, and after a death it says what to do next time. It names the right buttons for keyboard, controller or touch. Settings, Play: everything, only what to do now, or off.
@@ -12,6 +12,8 @@ Cast: you, a tan bear. Tick, a black and white dog. The mare, with yarn mane. Hi
 Marjorie: before the lockdown you had a wife, and she was a giraffe. She lived in your house with her neck through the roof. She opens the story, she writes, and she turns up at the end. She is modelled for this game in three plush pieces so that she can bend down to people (js/stage.js, mdl/gbody, gneck, ghead).
 
 Twenty-three new scenes (js/scenes.js, js/shows.js, js/svoice.js): acted, filmed and spoken, 155 recorded lines. In the game twelve of them come in order, night by night, and the others wait at a place: the truck, the hot spring, Station 9, Harrow, the lava tube, the Hollow, your first night out, the first hard winter. Each plays only when nothing is after you, and puts you back exactly where you were. Space skips one. Switch them off in Settings. All of them are in the story film too.
+
+Fifteen short films (js/shorts.js): the whole story, about ninety seconds at a time, cut from the story film and the new scenes. Short films on the title screen plays them live. Open index.html?film=shorts to film them all to MP4 on your own computer: drawn at 480 lines like a real camcorder, with the toys moving twelve times a second like stop motion, and the game's own sound engine playing into the file.
 
 The trailer: trailer.mp4, ninety seconds, on the title screen.
 
