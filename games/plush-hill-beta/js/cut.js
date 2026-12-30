@@ -21,6 +21,7 @@ export class Film {
   ready() { const G = this.G; if (this.next === null || this.ui.cur || G.mode !== 'play' || G.dead || G.sleeping || G.flash?.on || G.cave?.on || G.pl.ride || G.line) return false; const P = G.pl.pos, near = o => Math.hypot(o.pos.x - P.x, o.pos.z - P.z) < 45; return !G.folk.live().some(near) && !G.animals.some(a => a.st === 'attack' && !a.dead && near(a)); }
   poll() { if (this.ready()) { const n = this.next; this.next = null; this.play(n); } }
   play(n, then) {
+    if (this.G.set?.scenes !== false && this.ui.cb?.scene && !this.G.free) return this.ui.cb.scene('ch' + n, then);
     const G = this.G, E = G.E, cl = G.cl; this.n = n; this.i = -1; this.then = then; this.keep = {}; for (const k of Object.keys(cl)) { const v = cl[k]; if (typeof v !== 'object' && typeof v !== 'function') this.keep[k] = v; else if (Array.isArray(v) && v.every(q => typeof q === 'number')) this.keep[k] = v.slice(); }
     this.vis = [G.tick, G.mare, ...G.animals, ...G.folk.L].map(o => [o.q.obj, o.q.obj.visible]); for (const [o] of this.vis) o.visible = false; for (const a of G.animals) if (a.ant) { this.vis.push([a.ant, a.ant.visible]); a.ant.visible = false; } this.vm = G.pl.vm.visible; G.pl.vm.visible = false; this.on = true; document.body.classList.add('film'); this.ui.once = () => this.stop(); this.step();
   }

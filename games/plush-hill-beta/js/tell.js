@@ -11,6 +11,7 @@ import { reel } from './reel.js';
 import { splice } from './scenes.js';
 import { SV } from './svoice.js';
 import { Giraffe } from './stage.js';
+import { Life, gesture } from './dress.js';
 import { CamFX } from './tripfx.js';
 const wob = (t, k) => Math.sin(t * 1.13 + k * 7.1) * .5 + Math.sin(t * 2.37 + k * 3.3) * .28 + Math.sin(t * 4.9 + k * 11.7) * .14 + Math.sin(t * 9.7 + k * 5.9) * .06; // a hand that is trying to hold still
 
@@ -74,7 +75,7 @@ class Actor {
     const cur = this.cur = (this.cur || 0) + (sp - (this.cur || 0)) * (1 - Math.exp(-dt * 8)); this.pos.y = D.gy(this.pos.x, this.pos.z) + this.lift; const lk = this.lookAt; q.look = lk ? lk instanceof Actor ? lk.head() : typeof lk === 'function' ? lk() : lk : null;
     if (this.gir) { q.want = this.want; if (this.talkT > 0) { this.talkT -= dt; q.jawW = clamp((this.amp ?? .4) * 1.8); } else q.jawW = 0; if (cur > .05) { this.wk = (this.wk || 0) + dt * cur * 2.2; this.pos.y += .05 * Math.abs(Math.sin(this.wk)); q.obj.rotation.z = .025 * Math.sin(this.wk); } else q.obj.rotation.z *= .9; q.obj.visible = !this.gone; q.update(dt); return; }
     if (this.quad) { q.speed = cur; q.pose = this.want.pose || 'stand'; q.wag = this.want.wag ?? .2; if (this.want.pant !== undefined) q.pant = this.want.pant; q.setShells(D.E.q.shells); q.obj.visible = !this.gone; q.update(dt, D.flat ? () => this.pos.y : (x, z) => D.gy(x, z) + this.lift); return; }
-    q.want = this.want; q.sp = cur; if (this.talkT > 0) { this.talkT -= dt; this.nod += dt; const a = this.amp ?? .4; q.jawW = clamp(.05 + a * 1.5, .04, .75); this.tl = (this.tilt || 0) + .10 * Math.sin(this.nod * 2.3) + .05 * Math.sin(this.nod * 5.1) * a * 2; } else { q.jawW = .04; this.tl = this.tilt || 0; } q.tilt = (q.tilt || 0) + (this.tl - (q.tilt || 0)) * (1 - Math.exp(-dt * 5));
+    q.want = dry ? this.want : gesture(this, dt); q.sp = cur; if (this.talkT > 0) { this.talkT -= dt; this.nod += dt; const a = this.amp ?? .4; q.jawW = clamp(.05 + a * 1.5, .04, .75); this.tl = (this.tilt || 0) + .10 * Math.sin(this.nod * 2.3) + .05 * Math.sin(this.nod * 5.1) * a * 2; } else { q.jawW = .04; this.tl = this.tilt || 0; } q.tilt = (q.tilt || 0) + (this.tl - (q.tilt || 0)) * (1 - Math.exp(-dt * 5));
     this.o.draw(dt); if (this.held) { const H = this.held; H.obj.matrix.copy(q.bone(H.b)).multiply(H.m); if (H.up) { const p = new THREE.Vector3().setFromMatrixPosition(H.obj.matrix); H.obj.matrix.makeRotationY(q.yaw).setPosition(p.x, p.y - (H.up === true ? 0 : H.up), p.z); } H.obj.matrixWorldNeedsUpdate = true; } q.obj.visible = !this.gone; this.o.u.uShine.value = this.D.shine ?? this.o.u.uShine.value;
   }
 }
@@ -85,7 +86,7 @@ export class Tell {
   files() { return [...Object.keys(MUSIC).map(k => `voice/m-${k}.mp3`), ...new Set(this.C.flatMap((_, i) => [...this.vf(i)]))].map(f => String(f).startsWith('voice/') ? f : this.vn(f)); }
   // one look at a shot, for the Generate screen: stage it, let everybody move, and draw it from every camera
   once() { const S = this.C[this.c].shots[this.s]; this.begin(); if (S.tools) { const P = this.G.pl; this.kit = [P.vm, P.bow, ...Object.values(P.tools)].filter(Boolean).map(o => [o, o.visible]); for (const q of this.kit) q[0].visible = true; } for (const q of S.sp) { this.T = q.t + .02; this.still(.05); this.still(.05); } if (this.kit) { for (const [o, v] of this.kit) o.visible = v; this.kit = null; } }
-  still(dt) { const { G, E, S } = this; G.mode = 'title'; G.update(dt, false); G.tick.q.obj.visible = false; this.others(S); for (const k in this.act) { const a = this.act[k]; if (a.on) a.move(dt); else a.q.obj.visible = false; } this.light(S); this.shoot(S, this.T, dt); this.film(dt); if (this.kit) for (const q of this.kit) q[0].visible = true; E.render(dt); }
+  still(dt) { const { G, E, S } = this; G.mode = 'title'; G.update(dt, false); G.tick.q.obj.visible = false; this.others(S); for (const k in this.act) { const a = this.act[k]; if (a.on) a.move(dt); else a.q.obj.visible = false; } this.light(S); this.shoot(S, this.T, dt); (this.lf ||= new Life(this)).update(dt, S); this.film(dt); if (this.kit) for (const q of this.kit) q[0].visible = true; E.render(dt); }
   roll(c = 0) { this.held = false; this.el.hidden = false; this.paused = false; this.sound0(); this.jump(c); }
   sound0() { this.bus(); this.snd.setVol(this.sound ? this.vol0 * .62 : 0); }
   start(ch = 0, sh = 0, held) {
@@ -100,7 +101,7 @@ export class Tell {
     this.sound = this.sound ?? true; this.vol0 = this.set?.mute ? 0 : this.set?.vol ?? .8; this.snd.setVol(this.vol0 * .62); this.bus(); this.time(); this.paused = false; this.c = clamp(ch, 0, this.C.length - 1); this.s = sh; this.S = null; this.ph = 'load'; this.lt = 0; this.slow = 0; if (held) return; this.fetchCh(this.c); this.wake(); this.card();
   }
   stop(over) {
-    if (!this.on) return; const { G, E, ui } = this; this.finish(); this.on = false; this.hush(); this.score(null, .3); this.cm?.drop(); this.cm = null; this.rec = null; removeEventListener('pointermove', this.mv); removeEventListener('pointerdown', this.mv); document.removeEventListener('visibilitychange', this.vis); for (const n of ['keydown', 'keyup']) removeEventListener(n, this.key, true); this.el.remove(); document.body.classList.remove('telling');
+    if (!this.on) return; const { G, E, ui } = this; this.finish(); this.on = false; this.hush(); this.score(null, .3); this.cm?.drop(); this.cm = null; this.rec = null; this.lf?.drop(); this.lf = null; removeEventListener('pointermove', this.mv); removeEventListener('pointerdown', this.mv); document.removeEventListener('visibilitychange', this.vis); for (const n of ['keydown', 'keyup']) removeEventListener(n, this.key, true); this.el.remove(); document.body.classList.remove('telling');
     for (const k in this.act) this.act[k].drop(); this.act = {}; if (G.flash?.on) G.flash.abort(); if (G.cave.on) { G.cave.on = false; G.cave.show(false); } delete G.folk.ground; for (const k of ['save', 'mark', 'happened', 'die', 'damage']) delete G[k]; for (const k of ['note', 'got', 'chapter', 'story', 'goal', 'fade']) delete ui[k];
     G.freeFolk = this.had.folk; G.hold = this.had.hold; this.snd.cap = this.had.cap; G.lampOn = false; E.blooms.group.visible = true; E.cam.up.set(0, 1, 0); E.post.fin.uniforms.uDof.value.set(20, 0); G.tick.q.obj.visible = true; this.snd.setVol(this.vol0); G.newGame({ free: true, season: 1 }); this.held = false; const f = this.then; this.then = null; f ? f() : this.done(over);
   }
@@ -128,7 +129,7 @@ export class Tell {
   }
   // ---------------------------------------------------------------- how long everything takes
   time() {
-    for (const C of this.C) { for (const S of C.shots) { const lay = keep => { let t = S.lead ?? .55; const L = (S.say || []).map((x, i) => { const [w, tx, o = {}] = Array.isArray(x) ? x : ['n', x]; const id = lineId(w, tx), v = S.sc && SV[id] || VO[id], cut = keep && !keep.includes(i); if (cut) return { w, tx, o, id, v, cut, t, d: 0, e: t }; const d = v ? v[2] : tx.split(/\s+/).length / 2.7 + .4; t += o.p || 0; const q = { w, tx, o, id, v, t, d, e: t + d }; t = q.e + (o.g ?? .38); return q; }); for (let i = L.length - 2; i >= 0; i--) if (L[i].cut) L[i].t = L[i].e = L[i + 1].t; return [L, t]; }; const [L, t] = lay(S.keep); S.L = L; S.map = null;
+    for (const C of this.C) { for (const S of C.shots) { const lay = keep => { let t = S.lead ?? .55; const L = (S.say || []).map((x, i) => { const [w, tx, o = {}] = Array.isArray(x) ? x : ['n', x]; const id = lineId(w, tx), v = S.sc && SV[id] || VO[id] || SV[id], cut = keep && !keep.includes(i); if (cut) return { w, tx, o, id, v, cut, t, d: 0, e: t }; const d = v ? v[2] : tx.split(/\s+/).length / 2.7 + .4; t += o.p || 0; const q = { w, tx, o, id, v, t, d, e: t + d }; t = q.e + (o.g ?? .38); return q; }); for (let i = L.length - 2; i >= 0; i--) if (L[i].cut) L[i].t = L[i].e = L[i + 1].t; return [L, t]; }; const [L, t] = lay(S.keep); S.L = L; S.map = null;
       if (S.keep) { const O = lay()[0], l0 = S.lead ?? .55; S.map = x => { let m = -1; O.forEach((q, i) => { if (x >= q.t - .3) m = i; }); return m < 0 ? Math.min(x, Math.max(x, l0 - .1)) : L[m].cut ? L[m].t : L[m].t + x - O[m].t; }; } S.T = Math.max(S.keep ? 0 : S.min || 0, t + (S.tail ?? .5)); } C.T = C.shots.reduce((a, s) => a + s.T, 0); } this.total = this.C.reduce((a, c) => a + c.T, 0); }
   at(S, k) { return k === 0 ? 0 : typeof k === 'string' ? (S.map ? S.map(+k) : +k) : k < S.L.length ? k === 0 ? 0 : S.L[k].t - .22 : S.T; } // when line k begins; a string is plain seconds
   // ---------------------------------------------------------------- one shot after another
@@ -145,7 +146,7 @@ export class Tell {
     const { G, E, ui } = this; this.pads(); if (this.paused) { E.render(0); return; } dt = Math.min(dt, .3); this.lt += dt; const n = clamp(Math.ceil(dt / .05), 1, 5), h = dt / n;
     if (this.ph === 'load') { const b = this.bufs[this.c]; if (!dry && (this.lt < .22 || b === 'wait' && this.lt < 9)) { return; } this.begin(); this.ph = 'warm'; this.sf = 0; }
     const S = this.S; if (!S) return; const warm = this.ph === 'warm'; for (let k = 0; k < n; k++) { if (!warm) this.T += h; const t = this.T; this.guard(() => { for (const q in S.do || {}) if (!this.did[q] && t >= this.at(S, isNaN(q) || q.includes('.') ? q.replace('s', '') : +q)) { this.did[q] = 1; if (!warm) S.do[q](this); } S.run?.(this, t, h); }); G.mode = 'title'; G.update(h, false); if (!S.keepDog) { G.tick.q.obj.visible = false; } this.others(S); for (const q in this.act) if (this.act[q].on) this.act[q].move(h); else this.act[q].q.obj.visible = false; this.light(S); }
-    if (!warm) this.lines(S); this.shoot(S, this.T, dt); this.film(dt); if (!dry) E.render(dt);
+    if (!warm) this.lines(S); this.shoot(S, this.T, dt); (this.lf ||= new Life(this)).update(dt, S); this.film(dt); if (!dry) E.render(dt);
     if (warm) { if (++this.sf >= (S.warm || 4) || dry) { this.ph = 'play'; this.el.classList.remove('out', 'long'); if (this.s === 0 && S.card === 1) this.card(); this.fetchCh(this.c + 1); } return; }
     this.bar(dt); if (this.fo) { if ((this.fo -= dt) <= 0 || dry) { this.fo = 0; this.step(); } return; } if (this.T >= S.T) { this.fo = S.out ?? .2; this.el.classList.toggle('long', this.fo > .6); if ((S.out ?? .2) > .05) this.el.classList.add('out'); }
   }
