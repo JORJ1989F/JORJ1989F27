@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { U, patch, RT } from './gfx.js';
 import { clamp, lerp, ss, rng, noise, fbm, hash2, Geo, tube, merge, mat4, V } from '../../plush-hill-beta/js/util.js';
 import { height, slope, forest, meadow, clearing, lakeS, creekNear, creek, pathAt, waterDepth, outerHeight, LAKE, CAB, HALF, inW, streamOf, LOON, lakeOf, pathOld, N1, giants } from './world.js';
-import { KETTLE } from './sites.js';
+import { KETTLE, CITY } from './sites.js';
 
 const WIND = `
 #ifdef USE_INSTANCING
@@ -127,7 +127,7 @@ class Sown {
     if (!this.on || this.on()) { // where each column and row of tiles lies now; one that straddles the edge of the square is in two places
       for (const [A, v] of [[X, c.x], [Z, c.z]]) for (let i = 0; i < N; i++) { const a = (((i * s - v + R) % L) + L) % L - R, b = a + s; A[i * 4] = a; A[i * 4 + 1] = Math.min(b, R); A[i * 4 + 2] = -R; A[i * 4 + 3] = b > R ? b - L : -1e9; }
       const O = this.outer * this.outer, I = this.inner * this.inner, seen = (x0, x1, z0, z1) => { const nx = x0 > 0 ? x0 : x1 < 0 ? x1 : 0, nz = z0 > 0 ? z0 : z1 < 0 ? z1 : 0; const dd = nx * nx + nz * nz; if (dd > O) return 0; if (I) { const fx = Math.max(-x0, x1), fz = Math.max(-z0, z1); if (fx * fx + fz * fz < I) return 0; }
-        const ax = c.x + x0 - .9, bx = c.x + x1 + .9, az = c.z + z0 - .9, bz = c.z + z1 + .9, i0 = clamp((ax + HALF) / BC | 0, 0, lh.nx - 1), i1 = clamp((bx + HALF) / BC | 0, 0, lh.nx - 1), j0 = clamp((az + HALF) / BC | 0, 0, lh.nz - 1), j1 = clamp((bz + HALF) / BC | 0, 0, lh.nz - 1); let lo = 1e9, hi = -1e9; for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const q = j * lh.nx + i; if (lh.lo[q] < lo) lo = lh.lo[q]; if (lh.hi[q] > hi) hi = lh.hi[q]; } BOX.min.set(ax, lo - .6, az); BOX.max.set(bx, hi + 2.2, bz); return fr.intersectsBox(BOX) ? this.far && dd > this.farAt ? 2 : 1 : 0; };
+        const ax = c.x + x0 - .9, bx = c.x + x1 + .9, az = c.z + z0 - .9, bz = c.z + z1 + .9; if (ax > CITY.x0 && bx < CITY.x1 && az > CITY.z0 && bz < CITY.z1) return 0; const i0 = clamp((ax + HALF) / BC | 0, 0, lh.nx - 1), i1 = clamp((bx + HALF) / BC | 0, 0, lh.nx - 1), j0 = clamp((az + HALF) / BC | 0, 0, lh.nz - 1), j1 = clamp((bz + HALF) / BC | 0, 0, lh.nz - 1); let lo = 1e9, hi = -1e9; for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const q = j * lh.nx + i; if (lh.lo[q] < lo) lo = lh.lo[q]; if (lh.hi[q] > hi) hi = lh.hi[q]; } BOX.min.set(ax, lo - .6, az); BOX.max.set(bx, hi + 2.2, bz); return fr.intersectsBox(BOX) ? this.far && dd > this.farAt ? 2 : 1 : 0; };
       for (let j = 0; j < N; j++) { let from = -1, was = 0; for (let i = 0; i <= N; i++) { let v = 0; if (i < N) for (let p = 0; p < 4 && v !== 1; p++) { const x = i * 4 + (p & 1) * 2, z = j * 4 + (p >> 1) * 2; if (X[x + 1] > X[x] && Z[z + 1] > Z[z]) v = seen(X[x], X[x + 1], Z[z], Z[z + 1]) || v; } if (v === was) continue; if (was) { const a = j * N + from, n = start[j * N + i] - start[a]; if (n) { const m = this.mesh(k++); m.geometry = this.at(a, was === 2); m.geometry.instanceCount = n; m.visible = true; } } from = i; was = v; } }
     }
     for (let i = k; i < M.length; i++) M[i].visible = false; return k;

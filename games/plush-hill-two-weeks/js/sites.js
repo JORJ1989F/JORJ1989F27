@@ -38,5 +38,5 @@ export const PLACES = [
 ];
 // what the shared engine still asks for, all of it a very long way away
 const FAR = { id: 'far', x: 9e4, z: 9e4, rot: 0, y: 0, r: 1, pool: 1, wy: -99, clr: 0 };
-export const SITES = PLACES.filter(p => p.flat).map(p => Object.assign(p, { clr: p.flat * .95, blend: 14, gr: 0 }));
+export const SITES = PLACES.filter(p => p.flat).map(p => Object.assign(p, { clr: p.flat * .95, blend: 26, gr: 0 }));
 export const site = id => PLACES.find(p => p.id === id) || FAR, gorge = () => null, GORGE = [], TOWN = [], DOMES = [], FLATS = [], RAIL = [], KETTLE = { x: 9e4, z: 9e4 }, GULLY = [], PASS = [], PASS2 = [], POOLS = [], FOOT = [], RUN = { x: 9e4, z: 9e4, heap: [9e4, 9e4], shack: [9e4, 9e4], pools: [], ditch: [], L: [] };

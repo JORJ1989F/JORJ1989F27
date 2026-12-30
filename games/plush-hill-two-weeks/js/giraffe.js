@@ -5,7 +5,7 @@ import { skinGeo } from './load.js';
 import { skinMat, furry } from '../../plush-hill-beta/js/skin.js';
 export class Giraffe {
   constructor(G, S = .92) {
-    const M = G.E.M, m = this.mat = skinMat(), mk = n => { const q = new THREE.Mesh(skinGeo(M[n], M.meta[n]), m); q.castShadow = q.receiveShadow = true; q.frustumCulled = false; return furry(q, 12); };
+    const M = G.E.M, m = this.mat = skinMat(), mk = n => { const q = new THREE.Mesh(skinGeo(M[n], M.meta[n]), m); q.castShadow = q.receiveShadow = true; q.frustumCulled = false; return furry(q, 7); };
     this.S = S; this.H = 4.75; this.obj = new THREE.Group(); this.body = mk('gbody'); this.n = new THREE.Group(); this.n.position.set(0, 2.08, .62); this.n.add(mk('gneck')); this.h = new THREE.Group(); this.h.position.set(0, 2.17, .17); this.hm = mk('ghead'); this.h.add(this.hm); this.n.add(this.h); this.obj.add(this.body, this.n); this.obj.scale.setScalar(S); this.obj.rotation.order = 'YXZ';
     this.pos = this.obj.position; this.yaw = 0; this.w = {}; this.want = {}; this.bend = .06; this.t = Math.random() * 9; this.look = null; this.jaw = 0; this.jawW = 0; this.a = V(0, 0, 0); this.hy = this.hp = 0;
   }
