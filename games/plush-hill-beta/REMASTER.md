@@ -1,4 +1,4 @@
-# Plush Hill Beta 0.95
+# Plush Hill Beta 0.96
 A funny survival horror about stuffed animals. Green Hill sewn again from cloth, made from Green Hill 5.2. Produced by Jack Orville Rose Jr
 
 The guide (js/guide.js): your care label, a talking tag in the corner. It always shows what to do now, how, which way and how far, and three other things you can do right there. A floating button marks the thing itself. H asks for something else to do; the journal lists everything and has a Guide me button. It turns red when something is after you. In the menus it stitches gold around the row you came for, and after a death it says what to do next time. It names the right buttons for keyboard, controller or touch. Settings, Play: everything, only what to do now, or off.
@@ -9,8 +9,14 @@ Look: Seamrippers-style stuffed toys in a quilted valley. Teal and plum trees, c
 
 Cast: you, a tan bear. Tick, a black and white dog. The mare, with yarn mane. Hill people: the big one is a bear, the tall ones are hares, the little ones are mice, the Mother is a horned ewe. Wren is a cat.
 
+Watch the whole story (js/tell.js, js/reel.js, js/voice.js, voice/): the entire story as a film of about 24 minutes, in fourteen chapters. It is not a video. The game plays it live, with a cast (js/reel.js holds the script, the staging and every camera move), mouths that move with the recorded voices, captions, a lens that focuses, and seven tunes written for it. Title menu, Watch the whole story: Play in 4K runs at Ultra detail and 3840 by 2160 and puts your own settings back afterwards; or play it at your own settings, or start from any chapter. Add ?story=4k to the address to land on it. It never touches a saved game. Space pauses, the arrows change chapter, C hides captions, M mutes, Escape leaves.
+
+New story in the game (js/kin.js): covered plates on the porch some mornings, twelve of them, each from somebody; a page of neighbors in the journal that fills in as they sign their names; suppers at the long table in the Hollow once there is peace; the things Tick can say once you both know; and Rolfe the Collector, who comes for the rest of the set after you give the boy back, with three ways to answer him. The guide knows about all of it. Saved in the game as kn.
+
 Cut screens: one for each of the five chapters (js/cut.js), using lines from the game's own diary.
 
 Settings: 22 picture, 20 sound, 7 play, 6 comfort. Saves: plushhill-beta.v1 and plushhill-beta.set.
+
+Film checks: every shot was looked at as a still, every chapter was run from end to end without drawing, and every spoken line was checked with speech recognition.
 
 Not tested: a full playthrough to each ending, real phones and controllers, sound by ear, frame rate on a graphics card.

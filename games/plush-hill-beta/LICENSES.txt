@@ -29,6 +29,9 @@ TYPEFACES (fonts/)
 Barlow and Barlow Condensed, SIL Open Font License 1.1, in fonts/LICENSE-Barlow.txt.
 Kalam, SIL Open Font License 1.1, in fonts/LICENSE-Kalam.txt.
 
+VOICES (voice/)
+The spoken lines of the story film were made with Kokoro v1.0 by hexgrad, British English voices, Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0), run through sherpa-onnx (Apache License 2.0). The words are this game's own. The music in voice/ was written for this game.
+
 Hands, arms, legs and the hill people
 Shaped and posed from the MakeHuman base mesh and shape targets (makehumancommunity.org), released under CC0 1.0 (public domain).
 
