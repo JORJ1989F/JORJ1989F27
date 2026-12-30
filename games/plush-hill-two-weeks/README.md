@@ -1,4 +1,4 @@
-# Plush Hill: Two Weeks (version 0.2)
+# Plush Hill: Two Weeks (version 0.3)
 
 The fortnight before Plush Hill Beta. You are a stuffed bear with a giraffe for a wife and a job in soft goods. Moths have been seen in the wool district, and everybody is to go home for two weeks.
 

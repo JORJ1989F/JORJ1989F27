@@ -1,5 +1,7 @@
 # JORJ1989F27: Plush Hill
 
+**Plush Hill: Two Weeks** (version 0.3). A whole new game set before the cabin: fourteen days, a cloth city, giant moths, a truck, and a giraffe. https://jorj1989f.github.io/JORJ1989F27/games/plush-hill-two-weeks/index.html
+
 **Plush Hill Beta** (version 1.4). A funny survival horror in a world of stuffed animals. Survive, craft and hide from the plush hill people, with a talking care label that tells you what to do the whole time.
 
 **Watch the whole story:** the entire story as a film of about 24 minutes, in 4K, played live by the toys and told by a recorded British narrator. Choose it on the title page, or open https://jorj1989f.github.io/JORJ1989F27/games/plush-hill-beta/?story=4k
