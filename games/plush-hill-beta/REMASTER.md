@@ -5,7 +5,7 @@ The guide (js/guide.js): your care label, a talking tag in the corner. It always
 
 The script: rewritten from end to end. Harrow was a toy town with glitter in the well. The hill people are its rejects, they are terrifying, and they are your family. Tick has a secret and so does the laundromat.
 
-Things that happen (js/happen.js, js/happenings.js, js/things.js): sixty-one events that turn up while you are playing, in order from day one to the end. Somebody arrives, something is asked of you, and it goes wrong: the delivery man with the wardrobe, the queue in the woods, the milkman, your own shadow asking for a night off. You choose, and it matters. They are kept in the journal. Eleven of them wait at a place on the map.
+Things that happen (js/happen.js, js/happenings.js, js/things.js): sixty-one events that turn up while you are playing, in order from day one to the end. Somebody arrives, something is asked of you, and it goes wrong: the delivery man with the wardrobe, the queue in the woods, the milkman, your own shadow asking for a night off. You choose, and it matters. They are kept in the journal. Nine of them wait at a place on the map.
 
 Better actions (js/knack.js, js/knacks.js): let go on the gold patch for a neat job and a bonus, chain them, swing the axe in time, teach Tick eight tricks, look again where you have looked, and catch twelve things in the lake that are not fish.
 
