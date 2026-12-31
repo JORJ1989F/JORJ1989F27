@@ -16,7 +16,7 @@ export const Trade = {
   tradeFix() { const s = this.s, f = this.freshTrade(); for (const k in f) s[k] ??= f[k]; },
   // ------------------------------------------------ getting better
   sk(k) { return this.free ? 2 : Math.min(5, Math.floor((this.s.sk?.[k] || 0) / 20)); },
-  train(k, n) { if (this.free || !this.s.sk) return; const a = this.sk(k); this.s.sk[k] = Math.min(100, (this.s.sk[k] || 0) + n * (1 - a * .13)); const b = this.sk(k); if (b > a) { this.note(`${SKILLS[k][0]}: ${LEVEL[b].toLowerCase()}. ${SKILLS[k][1]}`, 'good'); this.snd.page?.(); } },
+  train(k, n) { if (this.free || !this.s.sk) return; const a = this.sk(k); this.s.sk[k] = Math.min(100, (this.s.sk[k] || 0) + n * (this.xp2 ? 2 : 1) * (1 - a * .13)); const b = this.sk(k); if (b > a) { this.note(`${SKILLS[k][0]}: ${LEVEL[b].toLowerCase()}. ${SKILLS[k][1]}`, 'good'); this.snd.page?.(); } },
   // ------------------------------------------------ edges and barrels
   wearOf(k) { return clamp(this.s.tw?.[k] ?? 100, 0, 100); },
   useTool(k, n = 1) { if (this.free || !TOOLS[k] || !this.has(k)) return; const w = this.s.tw, a = this.wearOf(k), b = w[k] = Math.max(0, a - TOOLS[k][1] * n * (1 - .1 * this.sk('wood')) * (this.diff || 1)); const nm = this.nameOf(k).toLowerCase(), t = TOOLS[k][0]; if (a >= 30 && b < 30) this.note(t === 'edge' ? `The ${nm} is getting dull.` : t === 'gun' ? `The ${nm} is fouled. It wants cleaning.` : `The ${nm} has a crack in it.`, 'bad'); if (b <= 0 && t === 'wood') { this.take(k); delete w[k]; this.snd.split(); this.note(`The ${nm} snaps.`, 'bad'); if (this.pl.tool === k) this.pl.equip('none'); if (k === 'rod' && this.line) this.line = null; } },
