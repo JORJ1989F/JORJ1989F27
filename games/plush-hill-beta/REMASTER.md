@@ -1,9 +1,11 @@
-# Plush Hill Beta 1.4
+# Plush Hill Beta 1.5
 A funny survival horror about stuffed animals. Green Hill sewn again from cloth, made from Green Hill 5.2. Produced by Jack Orville Rose Jr
 
 The guide (js/guide.js): your care label, a talking tag in the corner. It always shows what to do now, how, which way and how far, and three other things you can do right there. A floating button marks the thing itself. H asks for something else to do; the journal lists everything and has a Guide me button. It turns red when something is after you. In the menus it stitches gold around the row you came for, and after a death it says what to do next time. It names the right buttons for keyboard, controller or touch. Settings, Play: everything, only what to do now, or off.
 
 The script: rewritten from end to end. Harrow was a toy town with glitter in the well. The hill people are its rejects, they are terrifying, and they are your family. Tick has a secret and so does the laundromat.
+
+Orrin and the cabin (js/orrin.js, js/additions.js): one of the tall ones has been a tree by your woodpile since May. From day two you can make friends with him in seven steps, and every morning he brings a load of pine, cedar, birch, oak, ash, maple, driftwood or piano wood to a rack by the garden. Mark out any of fifteen additions to the cabin and he fetches what it needs: shutters, gutters, weather vane, porch swing, woodshed, Tick's wing, bell, cold pantry, workshop, bathhouse, smokehouse, sun room, spare room, crow's nest and music room. He helps build, stands guard at night, and says 58 recorded lines.
 
 Look: Seamrippers-style stuffed toys in a quilted valley. Teal and plum trees, corduroy trunks, button creek beds, a dyed sky and a button moon. Rules, places, recipes, builds, speeds and damage are Green Hill's.
 

@@ -16,7 +16,9 @@ export class Climate {
   }
   get y() { return ((this.season % 4) + 4) % 4; } get sName() { return SEASONS[Math.floor(this.y)]; }
   dir(h, dec, v) { const H = (h - 12) * 15 * Math.PI / 180; const up = Math.sin(LAT) * Math.sin(dec) + Math.cos(LAT) * Math.cos(dec) * Math.cos(H), e = -Math.cos(dec) * Math.sin(H), n = Math.cos(LAT) * Math.sin(dec) - Math.sin(LAT) * Math.cos(dec) * Math.cos(H); return v.set(e, up, -n).normalize(); }
-  pick() { const P = PROB[Math.floor(this.y)]; let s = 0; for (const k in P) s += P[k]; let r = Math.random() * s; for (const k in P) { r -= P[k]; if (r <= 0) { this.wx = k; break; } } this.next = 2.5 + Math.random() * 6; }
+  roll() { const P = PROB[Math.floor(this.y)]; let s = 0; for (const k in P) s += P[k]; let r = Math.random() * s; for (const k in P) { r -= P[k]; if (r <= 0) return k; } return 'fair'; }
+  ahead() { return this.nx ||= this.roll(); } // what the weather vane knows
+  pick() { this.wx = this.nx || this.roll(); this.nx = null; this.next = 2.5 + Math.random() * 6; }
   get snowing() { return this.temp < 1.2 ? this.c[1] : 0; } get raining() { return this.temp >= 1.2 ? this.c[1] : 0; }
   step(hours, dtReal, cam) { // advance simulation time
     this.hour += hours; this.season += hours / 24 / this.seasonDays; this.moonAge = (this.moonAge + hours / 24 / 12) % 1; while (this.hour >= 24) { this.hour -= 24; this.day++; }
