@@ -1,9 +1,13 @@
-# Plush Hill Beta 1.5
+# Plush Hill Beta 1.6
 A funny survival horror about stuffed animals. Green Hill sewn again from cloth, made from Green Hill 5.2. Produced by Jack Orville Rose Jr
 
 The guide (js/guide.js): your care label, a talking tag in the corner. It always shows what to do now, how, which way and how far, and three other things you can do right there. A floating button marks the thing itself. H asks for something else to do; the journal lists everything and has a Guide me button. It turns red when something is after you. In the menus it stitches gold around the row you came for, and after a death it says what to do next time. It names the right buttons for keyboard, controller or touch. Settings, Play: everything, only what to do now, or off.
 
 The script: rewritten from end to end. Harrow was a toy town with glitter in the well. The hill people are its rejects, they are terrifying, and they are your family. Tick has a secret and so does the laundromat.
+
+Things that happen (js/happen.js, js/happenings.js, js/things.js): sixty-one events that turn up while you are playing, in order from day one to the end. Somebody arrives, something is asked of you, and it goes wrong: the delivery man with the wardrobe, the queue in the woods, the milkman, your own shadow asking for a night off. You choose, and it matters. They are kept in the journal. Eleven of them wait at a place on the map.
+
+Better actions (js/knack.js, js/knacks.js): let go on the gold patch for a neat job and a bonus, chain them, swing the axe in time, teach Tick eight tricks, look again where you have looked, and catch twelve things in the lake that are not fish.
 
 Orrin and the cabin (js/orrin.js, js/additions.js): one of the tall ones has been a tree by your woodpile since May. From day two you can make friends with him in seven steps, and every morning he brings a load of pine, cedar, birch, oak, ash, maple, driftwood or piano wood to a rack by the garden. Mark out any of fifteen additions to the cabin and he fetches what it needs: shutters, gutters, weather vane, porch swing, woodshed, Tick's wing, bell, cold pantry, workshop, bathhouse, smokehouse, sun room, spare room, crow's nest and music room. He helps build, stands guard at night, and says 58 recorded lines.
 
