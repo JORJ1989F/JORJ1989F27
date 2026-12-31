@@ -19,7 +19,7 @@ else if(st<4.5){float x=fract(m.x/.24)-.5,y=fract(m.y/.22+abs(x)*.9)-.5;w*=mix(.
 else if(st<5.5){float d=sin((m.x+m.y)*46.);w*=.94+.10*d*nr;w=mix(w,vec3(.55,.36,.12),smoothstep(.93,.97,abs(fract(m.x/3.)-.5)*2.)*step(.4,fract(m.y*3.2))*nr*.8);}
 else if(st<6.5){float s=step(.5,fract(m.x/.34));w*=.86+.18*s;vec2 q=vec2(m.x/.34-.5,m.y/.42);q.y+=.5*mod(floor(q.x),2.);w=mix(w,w*vec3(1.35,.72,.62),smoothstep(.17,.12,length((fract(q)-.5)*vec2(.34,.42))/.42)*(1.-s)*nr);w*=mix(1.,.62,smoothstep(.98,.94,m.y)*step(.0,m.y));w=mix(w,vec3(.42,.36,.27)*.7,smoothstep(.97,.95,m.y)*.75);}
 w*=.76+.30*n1.r+.34*(n2.g-.4);
-if(W>1.8&&HH>2.6){float cn=max(1.,floor((W-.9)/2.6)),cw=(W-.9)/cn,cx=(m.x-.45)/cw,ci=floor(cx),fx=(fract(cx)-.5)*cw,fl=floor((m.y-.3)/3.2),fy=m.y-.3-fl*3.2;float ok=step(.45,m.x)*step(m.x,W-.45)*step(fl*3.2+3.1,HH)*step(0.,fl);float h=hs(vec2(ci+sd*91.,fl*3.+sd*17.)),h2=fract(h*57.3);
+if(W>1.8&&HH>2.6){float cn=max(1.,floor((W-.9)/2.6+.002)),cw=(W-.9)/cn,cx=(m.x-.45)/cw,ci=floor(cx),fx=(fract(cx)-.5)*cw,fl=floor((m.y-.3)/3.2),fy=m.y-.3-fl*3.2;float ok=step(.45,m.x)*step(m.x,W-.45)*step(fl*3.2+3.04,HH)*step(0.,fl);float h=hs(vec2(ci+sd*91.,fl*3.+sd*17.)),h2=fract(h*57.3);
 float gs=shop*step(fl,.5);vec2 hw=gs>.5?vec2(cw*.5-.16,1.05):vec2(.62,.78),cc=vec2(0.,gs>.5?1.55:1.62);bool dr=fl<.5&&gs<.5&&mod(ci+floor(sd*7.),4.)<.5&&vF.x<5.6;if(dr){hw=vec2(.52,1.08);cc=vec2(0.,.80);}
 vec2 q=abs(vec2(fx,fy)-cc)-hw;float dW=max(q.x,q.y),in_=(1.-smoothstep(-fd*.7,fd*.7,dW))*ok,fr=(1.-smoothstep(.11-fd*.5,.11+fd,dW))*ok;vec3 cream=vec3(.60,.53,.40);
 w=mix(w,cream*(.8+.4*n2.r),fr);float sti=smoothstep(.022,.010,abs(dW-.17))*step(.45,fract((m.x+m.y)*4.5))*ok*nr;w=mix(w,cream*1.25,sti);w*=1.-.35*smoothstep(.42,.12,dW)*step(.12,dW)*step(m.y,fl*3.2+.3+cc.y)*ok*.6;

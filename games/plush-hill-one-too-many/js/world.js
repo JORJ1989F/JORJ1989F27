@@ -196,7 +196,7 @@ void main(){float D=distance(vP,cameraPosition);vec3 V=normalize(cameraPosition-
 #endif
  if(D<60.){for(int i=0;i<10;i++){if(uRip[i].z>7.)continue;vec2 dd=vP.xz-uRip[i].xy;float l=length(dd),a=uRip[i].z,w=l-a*.85;if(abs(w)>1.1||l>a*.85+.6)continue;g+=dd/max(l,.02)*sin(w*21.)*exp(-w*w*9.)*uRip[i].w*exp(-a*.62)*smoothstep(.0,.12,l+a*.2);}}
  if(uRain>0.&&D<45.){vec2 rp=vP.xz*2.2;vec2 ci=floor(rp);vec2 o=fract(sin(vec2(dot(ci,vec2(12.9,78.2)),dot(ci,vec2(39.3,11.1))))*43758.5);float ph=fract(t*1.3+o.x*7.);vec2 dd=fract(rp)-.25-o*.5;float l=length(dd);g+=normalize(dd+1e-4)*sin((l-ph*.45)*38.)*exp(-abs(l-ph*.45)*16.)*(1.-ph)*uRain*.5*(1.-D/45.);}
- g*=1.-smoothstep(80.,420.,D)*.55;vec3 n=normalize(vec3(-g.x,1.,-g.y));float nv=max(dot(n,V),.02);
+ g*=1.-smoothstep(18.,190.,D)*.72;vec3 n=normalize(vec3(-g.x,1.,-g.y));float nv=max(dot(n,V),.02);
 #ifdef CREEK
  float F=.03+.80*pow(1.-nv,4.4);dep*=1.5;
 #else
