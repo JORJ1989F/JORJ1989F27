@@ -188,8 +188,8 @@ export class Water {
     const mk = creek => new THREE.ShaderMaterial({ uniforms: u, vertexShader: vs, transparent: true, depthWrite: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, defines: creek ? { CREEK: 1 } : {}, fragmentShader: WATER + `
 void main(){float D=distance(vP,cameraPosition);vec3 V=normalize(cameraPosition-vP);float dep=max(vP.y-hgt(vP.xz),0.);float t=uTimeW;vec3 nn;float foam=0.;vec2 wsh=vec2(sin(t*.31),cos(t*.27))*.6;
 #ifdef CREEK
- vec2 f=vF.xy*(.55+.9*vF.z);vec2 p=vP.xz*.42;float a=fract(t*.45),b=fract(t*.45+.5);vec3 n1=texture2D(uN,p-f*a*.9).rgb,n2=texture2D(uN,p-f*b*.9+.37).rgb;float m=abs(a*2.-1.);nn=mix(n1,n2,m);vec3 q=mix(texture2D(uN,p*3.1-f*a*2.4).rgb,texture2D(uN,p*3.1-f*b*2.4+.6).rgb,m);vec2 g=(nn.xy-.5)*.55*(.5+vF.z*1.6)+(q.xy-.5)*.42*(.4+vF.z);
- {float rf=textureLod(uNoise,vP.xz*.21-f*t*.012,0.).g*.6+textureLod(uNoise,vP.xz*.057,0.).r*.4;vec3 fq=mix(texture2D(uN,p*5.3-f*a*4.2).rgb,texture2D(uN,p*5.3-f*b*4.2+.3).rgb,m);float st_=smoothstep(.50,.66,rf+vF.z*.34);foam=st_*smoothstep(.46,.70,fq.b*.6+q.b*.4+vF.z*.22)*(.25+.75*smoothstep(.10,.45,vF.z));foam=max(foam,(1.-smoothstep(.015,.075,dep))*smoothstep(.45,.62,fq.b)*.55);g*=.75+.8*st_;}
+ vec2 f=vF.xy*(.55+.9*vF.z);vec2 p=vP.xz*.42;float a=fract(t*.45),b=fract(t*.45+.5);vec3 n1=texture2D(uN,p-f*a*.9).rgb,n2=texture2D(uN,p-f*b*.9+.37).rgb;float m=abs(a*2.-1.);nn=mix(n1,n2,m);vec3 q=mix(texture2D(uN,p*3.1-f*a*2.4).rgb,texture2D(uN,p*3.1-f*b*2.4+.6).rgb,m);float fa=smoothstep(9.,55.,D);vec2 g=(nn.xy-.5)*.50*(.5+vF.z*1.4)*(1.-fa*.55)+(q.xy-.5)*.17*(.4+vF.z)*(1.-fa*.9);
+ {float rf=textureLod(uNoise,vP.xz*.21-f*t*.012,0.).g*.6+textureLod(uNoise,vP.xz*.057,0.).r*.4;vec3 fq=mix(mix(texture2D(uN,p*2.9-f*a*2.6).rgb,texture2D(uN,p*2.9-f*b*2.6+.3).rgb,m),vec3(.5),fa*.8);float st_=smoothstep(.50,.66,rf+vF.z*.34);foam=st_*smoothstep(.44,.92,fq.b*.6+mix(q.b,.5,fa*.8)*.4+vF.z*.24)*(.25+.75*smoothstep(.10,.45,vF.z));foam=max(foam,(1.-smoothstep(.015,.075,dep))*smoothstep(.45,.62,fq.b)*.55);g*=.75+.45*st_;}
 #else
  float w=.35+uWind.z*.9;vec2 wd=uWind.xy;vec3 a=texture2D(uN,vP.xz*.055+wd*t*.012).rgb,b=texture2D(uN,vP.xz*.021-wd.yx*t*.006+.3).rgb,c3=texture2D(uN,vP.xz*.23+wd*t*.045).rgb;float gu=smoothstep(.35,.65,texture2D(uNoise,vP.xz*.004-wd*t*.004).r+.12*uWind.z);vec2 g=((a.xy-.5)*.30+(b.xy-.5)*.16+(c3.xy-.5)*.26*gu)*w;
 #endif
@@ -210,7 +210,7 @@ void main(){float D=distance(vP,cameraPosition);vec3 V=normalize(cameraPosition-
 #endif
  float sh=cloudShade(vP);vec3 am=texture2D(uSky,vec2(.5,.93)).rgb;float sl=max(dot(R,uLightDir),0.),lg=log2(max(D,2.)),lf=floor(lg);vec2 sq=vP.xz+wsh;float s1=texture2D(uNoise,sq*.55*exp2(-lf+3.)+t*vec2(.050,.034)).b,s3=texture2D(uNoise,sq*.55*exp2(-lf+2.)+t*vec2(.050,.034)).b;float spk=smoothstep(.56,.80,mix(s1,s3,lg-lf))*smoothstep(4.,15.,D);float gl=pow(sl,1100.)*34.+pow(sl,170.)*(.10+2.1*spk*spk)+pow(sl,38.)*.42*spk*spk*spk;vec3 T=exp(-dep*vec3(1.05,.42,.36)*1.15);float ta=dot(T,vec3(.4,.35,.25));vec3 sc=vec3(.012,.036,.034)*(am*2.2+uSunCol*.16*sh)*1.2;
  vec3 c=F*rf+(1.-F)*sc*(1.-T)+uSunCol*gl*sh*F*6.;float al=F+(1.-F)*(1.-ta);{float sf=smoothstep(0.,.13,dep);al*=sf;c*=sf;}
- vec3 lit=am*1.05+uSunCol*.30*max(uLightDir.y,0.)*sh;if(foam>0.){float k=foam*.62;c=mix(c,lit*.72,k);al=mix(al,1.,k);}
+ vec3 lit=am*1.05+uSunCol*.30*max(uLightDir.y,0.)*sh;if(foam>0.){float k=foam*.46;c=mix(c,lit*.72,k);al=mix(al,1.,k);}
 #ifndef CREEK
  float edge=smoothstep(.0,.03,dep)*(1.-smoothstep(.03,.12,dep+.03*sin(t*.9+vP.x*.6+vP.z*.4)))*.20*(1.-smoothstep(12.,60.,D));c=mix(c,lit*.45,edge);
 #endif

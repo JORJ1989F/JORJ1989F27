@@ -51,6 +51,6 @@ export class Film {
   }
   stop() { const G = this.G, cl = G.cl; this.on = false; this.clear(); for (const k in this.keep) cl[k] = Array.isArray(this.keep[k]) ? this.keep[k].slice() : this.keep[k]; for (let i = 0; i < 3; i++) cl.step(0, .01, G.pl.pos); G.E.primeSky(); G.E.post.t = 0; for (const [o, v] of this.vis) o.visible = v; G.pl.vm.visible = this.vm; document.body.classList.remove('film'); G.E.field.lp.x = 1e9; const f = this.then; this.then = null; f?.(); }
   // the title screen has company
-  title(on) { this.clear(); if (!on) return; for (const c of [['horse', 1.9, 10.2, 4.2, 'eat'], ['hare', -3.9, 9.9, 3.9, 'stand'], ['fox', -.4, 9.9, 3.4, 'sit'], ['raccoon', .9, 8.8, 3.6, 'sit'], ['deer', 5.6, 6.5, 4.0, 'stand'], ['long', 7.6, -3.5, 3.7, 'stand']]) this.add(...c); }
+  title(on) { this.clear(); if (this.G?.mare) this.G.mare.hide = !!on; if (!on) return; for (const c of [['horse', 1.9, 10.2, 4.2, 'eat'], ['hare', -3.9, 9.9, 3.9, 'stand'], ['fox', -.4, 9.9, 3.4, 'sit'], ['raccoon', .9, 8.8, 3.6, 'sit'], ['deer', 5.6, 6.5, 4.0, 'stand'], ['long', 7.6, -3.5, 3.7, 'stand']]) this.add(...c); }
   titleFrame(dt) { for (const o of this.cast) { if (o.one) { o.q.look = this.G.E.cam.position; o.one.u.uShine.value = .35; } o.q.obj.visible = true; o.q.update(dt, (x, z) => height(x, z)); } }
 }
