@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { clamp, lerp, V } from '../../plush-hill-beta/js/util.js';
 import { WHO } from './story.js';
 const vid = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
-let WV = {}; import('./wvoice.js').then(m => { WV = m.WV; }).catch(() => { });
+const WV = {}; for (const [f, k] of [['./wvoice.js', 'WV'], ['./avoice.js', 'AV']]) import(f).then(m => { Object.assign(WV, m[k]); }).catch(() => { });
 export class Talk {
   constructor(G) { this.G = G; this.buf = new Map(); this.q = []; this.cur = null; this.t = 0; this.a = V(0, 0, 0); this.b = V(0, 0, 0); this.l = V(0, 0, 0); this.cl = V(0, 0, 0); }
   file(f) { if (!this.buf.has(f)) this.buf.set(f, fetch(`voice/${f}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).then(b => b && this.G.snd.ac ? this.G.snd.ac.decodeAudioData(b) : null).catch(() => null)); return this.buf.get(f); }

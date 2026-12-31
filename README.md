@@ -1,8 +1,8 @@
 # JORJ1989F27: Plush Hill
 
-**Plush Hill: One Too Many** (version 1.0). The frightening one, in two halves: a children’s home with thirteen beds and a Night Nurse who always counts one too many, and then the same house eighty years after Plush Hill, when everybody has been put to bed. https://jorj1989f.github.io/JORJ1989F27/games/plush-hill-one-too-many/index.html
+**Plush Hill: One Too Many** (version 1.1). The frightening one, in two halves: a children’s home with thirteen beds and a Night Nurse who always counts one too many, and then the same house eighty years after Plush Hill, when everybody has been put to bed. https://jorj1989f.github.io/JORJ1989F27/games/plush-hill-one-too-many/index.html
 
-**Plush Hill: Two Weeks** (version 0.4). A whole new game set before the cabin: fourteen days, a cloth city, giant moths, a truck, and a giraffe. https://jorj1989f.github.io/JORJ1989F27/games/plush-hill-two-weeks/index.html
+**Plush Hill: Two Weeks** (version 0.5). A whole new game set before the cabin: fourteen days, a cloth city, giant moths, a truck, and a giraffe. https://jorj1989f.github.io/JORJ1989F27/games/plush-hill-two-weeks/index.html
 
 **Plush Hill Beta** (version 1.6). A funny survival horror in a world of stuffed animals. Survive, craft and hide from the plush hill people, with a talking care label that tells you what to do the whole time.
 

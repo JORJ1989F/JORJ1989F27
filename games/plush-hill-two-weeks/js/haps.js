@@ -6,8 +6,7 @@ import { Happen } from '../../plush-hill-beta/js/happen.js';
 import { thing, HEAR } from '../../plush-hill-beta/js/fright.js';
 import { TALL, softly, noise } from '../../plush-hill-beta/js/hapkit.js';
 import { Person, Unstuffed, JUMP } from './people.js';
-import { vid } from './talk.js';
-const R = Math.random;
+const R = Math.random, vid = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
 // somebody to stand there: p: one of the people, u: one with nothing in them, and the odd ones from the hill
 export function maker(G, felt) {
   const no = { add() { }, remove() { } }, F = Object.create(G, { E: { value: { scene: no } }, ground: { value: () => 0 }, solids: { value: { push: () => false, ray: () => 1 } }, cabin: { value: { mt: { plain: felt } } } }), cam = { x: 0, z: 0 };
@@ -39,10 +38,11 @@ export function host(G, LIST, EV, o) {
     boo: () => { if (G.set.scares === 'off') { S.gasp?.(); return; } o.sting(); }, busy: () => G.cine || !!G.ui.cur || G.ui.carding || G.talk.busy(), paused: () => true, note: t => G.ui.toast(t), gap: () => o.gap?.() ?? 45 + R() * 35, ...o.H
   };
   const h = new Happen(H, LIST), stop = h.stop.bind(h), start = h.start.bind(h), step = h.step.bind(h), up = h.update.bind(h); void HEAR;
-  h.start = e => { start(e); guided = e.i; S.note?.(); }; h.stop = () => { vo.hush(); stop(); if (guided) { guided = null; o.unguide(); } };
+  h.start = e => { start(e); guided = e.i; S.note?.(); }; h.stop = () => { vo.hush(); stop(); if (guided) { guided = null; h.gk = null; o.unguide(); } };
   // your part in it: what the label says, and where the marker goes
-  h.update = (dt, play) => { up(dt, play); if (!h.e) return; const g = h.g, k = h.e.i + '|' + (g ? g.L.map(q => q.l).join('|') : ''); if (guided && k !== h.gk) { h.gk = k; G.ui.guide(h.e.t, g ? g.L.map((q, i) => `${i ? G.ui.pad ? 'LB' : 'Q' : G.ui.pad ? 'A' : 'E'}: ${q.l}`).join('. ') : 'Something is going on. Watch, or go a bit closer.'); } };
-  h.tgt = () => { const q = h.e && h.prompt(); if (!q) return null; const c = G.E.cam.position; if (q.p && Math.hypot(q.p.x - c.x, q.p.z - c.z) > 7.5) return null; const [a, b] = q.L, p = q.p || V(c.x, c.y, c.z); return { x: p.x, y: p.y, z: p.z, l: a.l, time: a.t, go: a.f, alt: b && { l: b.l, go: b.f }, hap: 1 }; };
+  h.update = (dt, play) => { up(dt, play); if (!h.e) return; const g = h.g, k = h.e.i + '|' + (g ? g.L.map(q => q.l).join('|') : ''); if (guided && k !== h.gk) { h.gk = k; if (!h.e.bg) G.ui.guide(h.e.t, g ? g.L.map((q, i) => `${i ? G.ui.pad ? 'LB' : 'Q' : G.ui.pad ? 'A' : 'E'}: ${q.l}`).join('. ') : 'Something is going on. Watch, or go a bit closer.', 1); } };
+  h.tgt = () => { const q = h.e && h.prompt(); if (!q) return null; const c = G.E.cam.position; if (q.p && Math.hypot(q.p.x - c.x, q.p.z - c.z) > 7.5) return null; if (o.look && q.p) { const f = P().fwd, x = q.p.x - c.x, z = q.p.z - c.z, d = Math.hypot(x, z) || 1; if (d > .7 && (x * f.x + z * f.z) / d < .3) return null; } const [a, b] = q.L, p = q.p || V(c.x, c.y, c.z); return { x: p.x, y: p.y, z: p.z, l: a.l, time: a.t, go: a.f, alt: b && { l: b.l, go: b.f }, hap: 1 }; };
   h.mark = () => h.e && h.job()?.at || null; h.vo = vo; void step;
+  h.now = i => { const e = LIST.find(q => q.i === i); if (e && !h.e && !h.a.s[i]) h.start(e); };
   h.reset(); return h;
 }
