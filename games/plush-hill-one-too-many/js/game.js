@@ -42,7 +42,9 @@ export class Game {
   after(t, f) { this.timers.push([t, f]); }
   // ---- who is where
   actor(w) { return w === 'nurse' ? this.nurse.obj.visible ? this.nurse : null : w === 'tall' ? this.tall : w === 'lmarj' || w === 'marj' ? this.gir : w === 'cub' || w === 'you' ? this.me : this.people.get(w) || null; }
-  cast(id) { let p = this.people.get(id); if (!p) { p = id === 'mat' ? new Person(this, { kind: 'badger', coat: [.16, .15, .22], size: 1.42, fat: .84, hat: 'specs', name: 'mat' }) : id === 'small' ? child(this, 'nap', .62) : child(this, id); p.id = id; this.people.set(id, p); } p.show(true); p.pose = 'stand'; p.bedded = false; p.lean = 0; p.to = null; p.look = null; p.face = null; p.obj.rotation.set(0, p.yaw, 0); return p; }
+  cast(id) { let p = this.people.get(id); if (!p) { p = id === 'mat' ? new Person(this, { kind: 'badger', coat: [.16, .15, .22], size: 1.42, fat: .84, hat: 'specs', name: 'mat' }) : id === 'small' ? this.young() : child(this, id); p.id = id; this.people.set(id, p); } p.show(true); p.pose = 'stand'; p.bedded = false; p.lean = 0; p.to = null; p.look = null; p.face = null; p.obj.rotation.set(0, p.yaw, 0); return p; }
+  // somebody small is you, eighty years ago: the same bear, in the same jumper
+  young() { const p = new Person(this, { kind: 'bear', coat: [.62, .30, .26], size: .70, name: 'small' }); p.h.scale.setScalar(1.22); p.hs = 1.22; return p; }
   // stand somebody somewhere, in the frame of the house
   put(id, x, y, z, yaw = 0, pose = 'stand') { const p = typeof id === 'string' ? this.cast(id) : id, q = this.house.p(x, y, z); p.show(true); p.pos.set(q.x, this.ground(q.x, q.z, q.y + .3), q.z); p.yaw = p.face = yaw; p.pose = pose; if (pose === 'sit') { p.pos.y = q.y; p.pose = 'sit'; } p.obj.rotation.set(0, yaw, 0); return p; }
   bed(id, i) { const p = this.cast(id); lie(p, this.house.bedT[i], .47); p.base = i; return p; }

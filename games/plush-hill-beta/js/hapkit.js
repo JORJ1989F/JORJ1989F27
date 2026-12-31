@@ -1,0 +1,8 @@
+// What the events of all three games share: how tall the odd things are, and the noises that they make. Produced by Jack Orville Rose Jr
+import { HEAR } from './fright.js';
+const R = Math.random;
+export const TALL = { mower: .52, hoover: .72, boot: .6, chair: .85, coat: 1.25, clock: 1.36, wardrobe: 1.02, hand: .95, camera: 1.3, teapot: .7, sack: .7, trunk: .5, toaster: .5, jack: .9, jackshut: .5, phonebox: 1.4, sheet: 1.2, umbrella: 1, legs: .7, periscope: 1.2 };
+// the same noises that the frights make, at a volume that you can live with
+export const softly = (S, k = .42) => { const q = Object.create(S); q.tn = (d, a, b, v, o) => S.tn(d, a, b, v * k, o); q.nz = (d, t, a, b, w, v, o) => S.nz(d, t, a, b, w, v * k, o); return q; };
+export function noise(S, n, a, pan, soft) { const q = soft; switch (n) { case 'knock': return S.knock(a[0] || 2, pan, .8); case 'breath': return S.breath(pan || .6, 1.1); case 'nz': return S.nz(.4, 'bandpass', 900, 420, 1.4, .3 * (a[0] || 1), { pan }); case 'click': return S.click(); case 'flutter': return S.flutter ? S.flutter(pan) : HEAR.wings?.(q, pan); case 'splash': return S.splash(.5); case 'whine': return S.whine(pan); case 'growl': return S.growl(pan, 1); case 'heart': return S.heart(1.1); case 'whisper': return S.whisper(pan, 1); case 'stomp': return S.stomp(pan, 1); case 'moan': return S.moan(pan, .7, .8); case 'cans': return S.cans(pan, .8); case 'bark': return S.bark(2, pan); case 'chop': return S.chop(0); case 'rattle': return S.rattle(pan, 1); case 'musicbox': return [0, 4, 7, 12, 11, 7, 4, 0].forEach((m, i) => S.tn(.8, 1046 * 2 ** (m / 12), 1046 * 2 ** (m / 12), .07, { at: i * .21, rev: .8 })); } try { HEAR[n]?.(q, pan); } catch (e) { console.error(n, e); } }
+void R;
